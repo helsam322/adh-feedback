@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>iSchool – Student Digital Portfolios (staff)</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#056FEC;--blue-50:#EEF5FE;--yellow:#FFD700;--orange:#FF7F1C;--ink:#14213D;--muted:#5B6782;--line:#E4EAF3}
+*{box-sizing:border-box}body{margin:0;background:#F7F9FC;color:var(--ink);font:15px/1.5 "Nunito Sans",system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line)}.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}.top img{height:34px}
+h1{font:800 28px "Baloo Bhaijaan 2",sans-serif;margin:22px 0 4px}h2{font:800 20px "Baloo Bhaijaan 2",sans-serif;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(20,33,61,.06);padding:24px;margin:18px 0}
+.login{max-width:420px;margin:70px auto}
+input,select,button{font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--blue)}
+button{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;cursor:pointer}button.ghost{background:#fff;color:var(--blue);border-color:var(--line)}
+button.sm{padding:5px 10px;font-size:13px;border-radius:9px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.bar input{flex:1;min-width:220px}.count{color:var(--muted);font-weight:600;align-self:center}
+table{width:100%;border-collapse:separate;border-spacing:0}th{background:var(--blue);color:#fff;text-align:left;padding:11px 12px;font-size:13px}
+th:first-child{border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}tr:hover td{background:var(--blue-50)}
+.id{white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+a.open{background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border-radius:9px;padding:6px 11px;font-size:13px;white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-g{background:#E7F6EA;color:#2E7D32}.p-p{background:#FFF4EA;color:#C25A0A}.p-e{background:#FDECEC;color:#C62828}
+.err{color:#C62828;font-weight:600;min-height:1.5em}.muted{color:var(--muted)}ol li{margin:6px 0}
+.actions{display:flex;gap:6px}@media(max-width:760px){.hide-m{display:none}}
+</style></head><body>
+<header><div class="wrap top"><img src="../assets/logo.png" alt="iSchool"><span class="muted" id="who"></span></div></header>
+<main class="wrap">
+<div id="loginBox" class="card login"><h2>Staff access</h2><p class="muted">Enter the staff password to open the portfolio directory.</p>
+<form id="lf"><input id="pw" type="password" placeholder="Staff password" autocomplete="current-password" style="width:100%"><p class="err" id="lerr"></p>
+<button type="submit" style="width:100%">Open directory</button></form></div>
+<div id="app" hidden>
+<h1>Student Digital Portfolios</h1><p class="sub" id="sub"></p>
+<div class="card">
+<div class="bar"><input id="q" type="search" placeholder="Search by name or Student ID…"><select id="g"><option value="">All grades</option></select>
+<select id="s"><option value="">All statuses</option></select><span class="count" id="count"></span>
+<button class="ghost" id="csv" type="button">Download directory (CSV)</button></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Student</th><th class="hide-m">Student ID</th><th>Grade</th><th class="hide-m">Group</th><th class="hide-m">Projects</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<div class="card"><h2>Add new feedback or projects</h2>
+<ol><li>Choose the new attendance / projects export (.xlsx). It is encrypted here in your browser — nothing is uploaded yet.</li>
+<li>Save the encrypted <b>.enc</b> file, then upload it on GitHub: <a id="uplink" target="_blank" rel="noopener">open the upload page for data/inbox</a> → drag the file → <b>Commit changes</b>.</li>
+<li>The site rebuilds automatically in about two minutes. Links and QR codes never change.</li></ol>
+<input type="file" id="rep" accept=".xlsx"> <span class="err" id="rerr"></span>
+<p class="muted">Never upload the plain .xlsx to the repository: the repository is public.</p></div>
+<p class="muted" style="margin:10px 0 40px">Keep this page and the password private. Each student's link shows only that student's information and cannot be opened without its QR code.</p>
+</div></main>
+<script src="../assets/qrcode.js"></script>
+<script>var WRAP = {{WRAP}}; var DIR = "{{DIR}}"; var REPO = "{{REPO}}";</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},te=new TextEncoder(),td=new TextDecoder(),DATA=null,KEY=null;
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function dec(key,tok){var b=b64u(tok);return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},key,b.slice(12))}
+function aes(raw,use){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,use)}
+$("lf").addEventListener("submit",function(ev){ev.preventDefault();$("lerr").textContent="Checking…";
+ crypto.subtle.importKey("raw",te.encode($("pw").value),"PBKDF2",false,["deriveKey"]).then(function(k){
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64u(WRAP.salt),iterations:WRAP.iter,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"])})
+ .then(function(wk){return dec(wk,WRAP.wrapped)}).then(function(raw){return aes(raw,["decrypt"])})
+ .then(function(k){return dec(k,DIR)}).then(function(buf){DATA=JSON.parse(td.decode(buf));start()})
+ .catch(function(){$("lerr").textContent="Wrong password."})});
+function start(){$("loginBox").hidden=true;$("app").hidden=false;
+ $("sub").textContent=(DATA.school?DATA.school+" · ":"")+DATA.students.length+" students · built "+DATA.generated;
+ $("uplink").href="https://github.com/"+REPO+"/upload/main/data/inbox";
+ aes(b64u(DATA.inbox_key),["encrypt"]).then(function(k){KEY=k});
+ function uniq(k){return DATA.students.map(function(x){return x[k]}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true})})}
+ uniq("grade").forEach(function(v){var o=document.createElement("option");o.value=o.textContent=v;$("g").appendChild(o)});
+ uniq("status").forEach(function(v){var o=document.createElement("option");o.value=o.textContent=v;$("s").appendChild(o)});
+ ["q","g","s"].forEach(function(i){$(i).addEventListener("input",render)});render()}
+function cell(t,c){var e=document.createElement("td");if(c)e.className=c;if(t!=null)e.textContent=t;return e}
+function render(){var q=$("q").value.trim().toLowerCase(),g=$("g").value,s=$("s").value,tb=$("rows"),n=0;tb.innerHTML="";
+ DATA.students.forEach(function(x){if(q&&(x.name+" "+x.id).toLowerCase().indexOf(q)<0)return;if(g&&x.grade!==g)return;if(s&&x.status!==s)return;n++;
+  var tr=document.createElement("tr");tr.appendChild(cell(x.name));tr.appendChild(cell(x.id,"id hide-m"));tr.appendChild(cell(x.grade));
+  tr.appendChild(cell(x.group,"hide-m"));tr.appendChild(cell(String(x.projects),"hide-m"));
+  var st=cell(null),sp=document.createElement("span");sp.className="pill "+(/^Generated/.test(x.status)?"p-g":x.status==="Error"?"p-e":"p-p");sp.textContent=x.status;st.appendChild(sp);tr.appendChild(st);
+  var a=cell(null),box=document.createElement("div");box.className="actions";
+  if(x.url){var l=document.createElement("a");l.className="open";l.href=x.url;l.target="_blank";l.rel="noopener noreferrer";l.textContent="Open ↗";box.appendChild(l);
+   var b=document.createElement("button");b.className="sm ghost";b.type="button";b.textContent="QR";b.onclick=function(){qr(x)};box.appendChild(b)}
+  a.appendChild(box);tr.appendChild(a);tb.appendChild(tr)});$("count").textContent=n+" shown"}
+function qr(x){var q=qrcode(0,"M");q.addData(x.url);q.make();var n=q.getModuleCount(),sc=16,qz=4,W=(n+2*qz)*sc,H=W+110;
+ var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#000";
+ for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))g.fillRect((k+qz)*sc,(r+qz)*sc,sc,sc);
+ g.textAlign="center";g.font="bold 30px Arial, sans-serif";var nm=x.name;while(g.measureText(nm).width>W-40&&nm.length>4)nm=nm.slice(0,-2);if(nm!==x.name)nm=nm.trim()+"…";
+ g.fillText(nm,W/2,W-qz*sc+50);g.font="bold 26px Arial, sans-serif";g.fillText(x.id,W/2,W-qz*sc+92);
+ c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=x.id+" - "+x.name.replace(/[^\w .-]/g,"")+".png";a.click()},"image/png")}
+$("csv").onclick=function(){var h=["Student ID","Student Name","School","Grade","Group","Overall Feedback","Portfolio URL","Project Count","Generation Status"];
+ var rows=[h].concat(DATA.students.map(function(x){return [x.id,x.name,DATA.school,x.grade,x.group,x.overview||"",x.url,x.projects,x.status]}));
+ var csv="﻿"+rows.map(function(r){return r.map(function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="iSchool - Student Digital Portfolios.csv";a.click()};
+$("rep").addEventListener("change",function(){var f=this.files[0];$("rerr").textContent="";if(!f)return;
+ if(!/\.xlsx$/i.test(f.name)){$("rerr").textContent="Please choose an .xlsx file.";return}
+ f.arrayBuffer().then(function(buf){var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},KEY,buf).then(function(ct){var out=new Uint8Array(12+ct.byteLength);out.set(iv,0);out.set(new Uint8Array(ct),12);
+   var s="",i;for(i=0;i<out.length;i+=32768)s+=String.fromCharCode.apply(null,out.subarray(i,i+32768));
+   var tok=btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([tok+"\n"],{type:"text/plain"}));
+   a.download="report-"+new Date().toISOString().slice(0,10)+"-"+Math.random().toString(36).slice(2,6)+".enc";a.click();
+   $("rerr").style.color="#2E7D32";$("rerr").textContent="Encrypted file saved — now upload it to data/inbox."})})
+ .catch(function(e){$("rerr").textContent="Could not encrypt: "+e})});
+})();
+</script></body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" class="locked">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>My Learning Journey · iSchool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#056FEC;--blue-d:#0457BB;--blue-50:#EEF5FE;--yellow:#FFD700;--orange:#FF7F1C;--ink:#14213D;--muted:#5B6782;--line:#E4EAF3;--bg:#F7F9FC;--card:#fff;
+--r:20px;--sh:0 1px 2px rgba(20,33,61,.04),0 8px 24px rgba(20,33,61,.06);
+--fd:"Baloo Bhaijaan 2","Nunito Sans",system-ui,sans-serif;--fb:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb)}
+html[data-lang=ar] body{font-family:"Cairo",var(--fb)}
+html[data-lang=en] .l-ar,html[data-lang=ar] .l-en{display:none}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* header */
+.hero{position:relative;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -120px -180px auto;width:520px;height:520px;border-radius:50%;border:44px solid var(--yellow);opacity:.22}
+.hero:after{content:"";position:absolute;top:150px;right:12%;width:18px;height:18px;border-radius:50%;background:var(--orange)}
+html[dir=rtl] .hero:before{inset:auto auto -180px -120px}html[dir=rtl] .hero:after{right:auto;left:22%}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.topbar img{height:40px;width:auto;display:block}
+.lang{font:700 14px var(--fb);border:1.5px solid var(--line);background:#fff;color:var(--blue);border-radius:999px;padding:7px 16px;cursor:pointer}
+html[data-lang=en] .lang{font-family:"Cairo",var(--fb)}
+.lang:hover{border-color:var(--blue)}
+.herobody{position:relative;z-index:1;padding:28px 0 44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blue);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--orange)}
+html[data-lang=ar] .eyebrow{letter-spacing:0;font-size:16px}
+h1{font:800 clamp(32px,5.4vw,54px)/1.08 var(--fd);margin:12px 0 22px;color:var(--ink);max-width:16ch}
+html[data-lang=ar] h1{font-family:"Cairo",var(--fd);font-weight:700}
+.metas{display:flex;flex-wrap:wrap;gap:10px}
+.meta{background:var(--blue-50);border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;line-height:1.3}
+.mk{font-size:12px;color:var(--muted);font-weight:600}.mv{font-weight:700;color:var(--blue-d)}
+/* sections */
+main{padding:36px 0 8px}
+section{margin-bottom:28px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:28px}
+h2{font:800 26px/1.2 var(--fd);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+html[data-lang=ar] h2{font-family:"Cairo",var(--fd);font-weight:700}
+h2 i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--blue);color:#fff;font-style:normal;flex:none}
+h2 i svg{width:19px;height:19px}
+h3{font:700 15px var(--fb);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 10px}
+html[data-lang=ar] h3{font-family:"Cairo";letter-spacing:0;text-transform:none;font-size:16px}
+.lead{font-size:18px;margin:0;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column}
+.stat b{font:800 34px/1 var(--fd);color:var(--blue)}.stat small{font-size:18px;color:var(--muted);font-weight:700}
+.stat span{color:var(--muted);font-weight:600;font-size:14px;margin-top:6px}.stat em{display:block;font-style:normal;font-weight:400;font-size:12px}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;background:#fff}
+.chip-y{background:#FFF8D6;border-color:#FFE97A;color:#6B5500}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.proj{background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.proj:hover{transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--blue-50)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue) 0%,#3D8FF2 100%)}
+.ph:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;border:10px solid var(--yellow);opacity:.55;right:-20px;bottom:-26px}
+.ph span{font:800 40px var(--fd);color:#fff;opacity:.9}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.plevel{margin:0;font-size:12px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.05em}
+.proj h4{margin:2px 0 2px;font:800 20px var(--fd)}
+html[data-lang=ar] .proj h4{font-family:"Cairo"}
+.pdate{margin:0 0 14px;color:var(--muted);font-size:14px;display:flex;gap:8px;flex-wrap:wrap}
+.shots{color:var(--blue);font-weight:600}
+.pbtns{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{text-decoration:none;font-weight:700;font-size:14px;background:var(--blue);color:#fff;border-radius:10px;padding:8px 14px}
+.btn:hover{background:var(--blue-d)}.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue)}
+.empty{color:var(--muted)}
+/* feedback */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.fbox{border-radius:16px;padding:20px 22px}
+.fbox h3{margin-top:0}
+.fbox ul{margin:0;padding-inline-start:20px}.fbox li{margin:6px 0}
+.f-str{background:#F1F8EE}.f-str h3{color:#2E7D32}.f-str li::marker{color:#2E7D32}
+.f-imp{background:#FFF4EA}.f-imp h3{color:#C25A0A}.f-imp li::marker{color:var(--orange)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:7px;width:2px;background:var(--line)}
+.tl li{position:relative;padding-inline-start:32px;margin-bottom:16px}
+.tl li:before{content:"";position:absolute;inset-inline-start:0;top:5px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl li:last-child:before{background:var(--yellow);border-color:var(--orange)}
+.tl time{font-weight:700;font-size:14px;color:var(--blue-d)}.tl p{margin:2px 0 0}
+.final{position:relative;margin-top:20px;background:var(--blue);color:#fff;border-radius:var(--r);padding:30px 30px 26px;overflow:hidden}
+.final:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:18px solid var(--yellow);opacity:.18;inset-inline-end:-80px;top:-90px}
+.final h3{color:#fff;opacity:.85;margin-top:0}
+.final p{position:relative;font-size:18px;margin:0 0 12px;max-width:68ch}
+.basis{font-size:13px;opacity:.8}
+.notice{background:#FFF8D6;border-radius:12px;padding:10px 14px;font-size:14px}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.notes{list-style:none;padding:0;margin:12px 0 0}.notes li{border-top:1px solid var(--line);padding:12px 0}
+.nh{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.nh time{font-weight:700;color:var(--ink)}
+.notes p{margin:4px 0 0;font-family:"Cairo",var(--fb)}
+/* footer */
+footer{margin-top:40px;background:#fff;border-top:1px solid var(--line);padding:36px 0 30px;text-align:center}
+footer img{height:34px;width:auto}
+.closing{max-width:56ch;margin:14px auto 8px;font-size:17px}
+.powered{font-weight:700;color:var(--blue);font-size:14px;margin:0}
+.stamp{color:var(--muted);font-size:12px;margin-top:6px}
+@media (max-width:720px){.fgrid{grid-template-columns:1fr}.card{padding:22px 18px}.topbar img{height:32px}.hero:after{display:none}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 10px}.stat b{font-size:26px}.stat span{font-size:12px}.pgrid{grid-template-columns:1fr 1fr;gap:12px}.thumb{aspect-ratio:4/3}.ph span{font-size:28px}.pbody{padding:12px}.proj h4{font-size:17px}.btn{padding:7px 10px;font-size:13px}.pbtns{flex-direction:column}.pbtns .btn{text-align:center}h2{font-size:22px}}
+@media print{.lang,.btn,details summary{display:none}body{background:#fff}.card,.proj{box-shadow:none;border:1px solid var(--line)}}
+</style>
+
+<style>
+[hidden]{display:none!important}
+html.locked main,html.locked .herobody,html.locked footer .stamp,html.locked .lang{display:none}
+#lockmsg{display:none;max-width:560px;margin:60px auto;padding:32px;background:#fff;border-radius:20px;box-shadow:var(--sh);text-align:center}
+html.locked #lockmsg{display:block}#lockmsg h2{justify-content:center}
+
+.ar{direction:rtl;text-align:right;font-family:"Cairo",var(--fb)}
+.final .ar{text-align:right}
+.lead.ar,.final p.ar{max-width:none}
+#fbsec h2,#fbsec h3,#fbsec summary,#fbsec time,#fbsec .basis{font-family:"Cairo",var(--fd);letter-spacing:0;text-transform:none}#fbsec h3{font-size:16px}
+#fbsec .basis{display:block}
+.lead.ar,.final p.ar{font-size:18px;line-height:1.85}
+.fbox ul.ar{padding-inline-start:20px}
+.tl p.ar{line-height:1.8}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="topbar"><img id="hlogo" src="../assets/logo.png" alt="iSchool">
+    <button class="lang" type="button" onclick="toggleLang()"><span class="l-en">عربي</span><span class="l-ar">English</span></button></div>
+  <div class="herobody">
+    <span class="eyebrow" data-t="journey"></span>
+    <h1 id="name"></h1>
+    <div class="metas" id="metas"></div>
+  </div>
+</div></header>
+
+<div id="lockmsg"><h2>My Learning Journey</h2><p>Please open this page by scanning your QR code or using the full link you received.</p><p dir="rtl" style="font-family:Cairo">يرجى فتح هذه الصفحة عن طريق مسح رمز QR الخاص بك أو استخدام الرابط الكامل.</p></div>
+<main class="wrap">
+<section class="card">
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></i><span data-t="overview"></span></h2>
+  <p class="lead ar" id="intro"></p>
+</section>
+
+<section class="card">
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></i><span data-t="highlights"></span></h2>
+  <div class="stats" id="stats"></div>
+  <div id="tagsWrap"><h3 data-t="strengths_k"></h3><ul class="chips" id="tags" dir="rtl"></ul></div>
+  <div id="topicsWrap"><h3 data-t="topics"></h3><ul class="chips" id="topics"></ul></div>
+</section>
+
+<section>
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><span data-t="projects"></span></h2>
+  <div id="projects"></div>
+</section>
+
+<section class="card" dir="rtl" id="fbsec">
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span data-ta="feedback"></span></h2>
+  <p class="notice" id="limited" hidden></p>
+  <h3 style="margin-top:0" data-ta="overall"></h3>
+  <p class="lead ar" id="overall"></p>
+  <div class="fgrid">
+    <div class="fbox f-str"><h3 data-ta="mystr"></h3><ul class="ar" id="strengths"></ul></div>
+    <div class="fbox f-imp"><h3 data-ta="improve"></h3><ul class="ar" id="improve"></ul></div>
+  </div>
+  <div id="progressWrap"><h3 data-ta="progress"></h3><ol class="tl" id="progress"></ol></div>
+  <div class="final"><h3 data-ta="final"></h3><p class="ar" id="final"></p>
+    <span class="basis" id="basis"></span></div>
+  <details><summary data-ta="notes"></summary><ul class="notes" id="notes"></ul></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <img id="flogo" src="../assets/logo.png" alt="iSchool">
+  <p class="closing" data-t="closing"></p>
+  <p class="powered">Powered by iSchool Education</p>
+  <p class="stamp"><span data-t="updated"></span>: <span id="updated"></span></p>
+</div></footer>
+
+<script>
+function renderPortfolio(DATA){
+var L = {
+ en:{journey:"My Learning Journey",id:"Student ID",school:"School",grade:"Grade",group:"Group",
+  overview:"Performance Overview",highlights:"Learning Highlights",attended:"Sessions attended",
+  projects_n:"Projects uploaded",avg:"Average tutor score",avg_note:"across {n} scored sessions",
+  strengths_k:"Key strengths",topics:"Topics covered",projects:"My Projects",project:"Project",
+  view:"View project",download:"Download file",shots:"{n} screenshots",
+  feedback:"My Feedback",overall:"Overall Performance",mystr:"My Strengths",improve:"Areas to Improve",
+  progress:"My Learning Progress",final:"Final Tutor Feedback",basis:"Summarised from {n} tutor feedback entries",
+  notes:"Original tutor notes",absent:"Absent",noprojects:"No projects have been uploaded yet.",
+  limited:"Limited information: only {n} tutor feedback entries are recorded so far, so this summary is brief.",
+  closing:"Every lesson, every project and every question is a step forward. We are proud of your journey so far — keep building, keep exploring.",
+  updated:"Last updated"},
+ ar:{journey:"رحلتي التعليمية",id:"رقم الطالب",school:"المدرسة",grade:"الصف",group:"المجموعة",
+  overview:"نظرة عامة على الأداء",highlights:"أبرز محطات التعلّم",attended:"الحصص التي حضرتها",
+  projects_n:"المشاريع المرفوعة",avg:"متوسط تقييم المدرب",avg_note:"من {n} حصص مُقيَّمة",
+  strengths_k:"أبرز نقاط القوة",topics:"الموضوعات التي درستها",projects:"مشاريعي",project:"مشروع",
+  view:"عرض المشروع",download:"تحميل الملف",shots:"{n} صور",
+  feedback:"ملاحظاتي",overall:"الأداء العام",mystr:"نقاط قوتي",improve:"ما أعمل على تطويره",
+  progress:"تطوّري خلال الفترة",final:"الكلمة الختامية للمدرب",basis:"ملخّص من {n} ملاحظات للمدرب",
+  notes:"ملاحظات المدرب الأصلية",absent:"غائب",noprojects:"لم يتم رفع مشاريع بعد.",
+  limited:"معلومات محدودة: سُجّلت {n} ملاحظات فقط حتى الآن، لذا جاء الملخص مختصرًا.",
+  closing:"كل درس وكل مشروع وكل سؤال هو خطوة إلى الأمام. نحن فخورون برحلتك حتى الآن — واصل البناء والاستكشاف.",
+  updated:"آخر تحديث"}
+};
+var MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var D=DATA, S=D.summary||{};
+function $(id){return document.getElementById(id)}
+function el(tag,attrs,kids){var n=document.createElement(tag);attrs=attrs||{};
+  for(var k in attrs){if(k==="text")n.textContent=attrs[k];else if(k==="cls")n.className=attrs[k];else n.setAttribute(k,attrs[k]);}
+  (kids||[]).forEach(function(c){if(c)n.appendChild(c)});return n;}
+function both(fn){var f=document.createDocumentFragment();
+  f.appendChild(el("span",{cls:"l-en",text:fn("en")}));f.appendChild(el("span",{cls:"l-ar",text:fn("ar")}));return f;}
+function tr(k,n){return function(lg){return L[lg][k].replace("{n}",n)}}
+function fdate(iso){return function(lg){var p=String(iso).slice(0,10).split("-"),m=+p[1]-1,d=+p[2];
+  return lg==="ar"?d+" "+MAR[m]+" "+p[0]:d+" "+MEN[m]+" "+p[0];}}
+
+document.title=D.name+" · My Learning Journey · iSchool";
+$("name").textContent=D.name;
+[["id",D.student_id],["school",D.school],["grade",D.grade],["group",D.group]].forEach(function(m){
+  if(!m[1])return;$("metas").appendChild(el("div",{cls:"meta"},[el("span",{cls:"mk"},[both(tr(m[0]))]),el("span",{cls:"mv",text:m[1]})]));});
+
+$("intro").textContent=S.intro||S.overview||"";
+$("overall").textContent=S.overview||"";
+
+var sess=D.sessions||[],att=sess.filter(function(x){return x.attended==="Yes"});
+var scored=att.map(function(x){return +x.score}).filter(function(v){return v>0});
+var fbN=sess.filter(function(x){return x.feedback}).length;
+function stat(big,small,label,note){var b=el("b",{text:big});if(small)b.appendChild(el("small",{text:small}));
+  var sp=el("span",{},[both(label)]);if(note)sp.appendChild(el("em",{},[both(note)]));return el("div",{cls:"stat"},[b,sp]);}
+$("stats").appendChild(stat(String(att.length),"/"+sess.length,tr("attended")));
+$("stats").appendChild(stat(String((D.projects||[]).length),"",tr("projects_n")));
+if(scored.length){var avg=scored.reduce(function(a,b){return a+b},0)/scored.length;
+  $("stats").appendChild(stat(avg.toFixed(1),"/5",tr("avg"),tr("avg_note",scored.length)));}
+
+(S.tags||[]).forEach(function(t){$("tags").appendChild(el("li",{cls:"chip chip-y ar",text:t}))});
+if(!(S.tags||[]).length)$("tagsWrap").hidden=true;
+var topics=[];sess.forEach(function(x){if(!x.lesson||/^review/i.test(x.lesson))return;
+  var t=x.lesson.replace(/^(L|Lesson)\s*\d+\s*:\s*/i,"").trim();if(topics.indexOf(t)<0)topics.push(t);});
+topics.forEach(function(t){$("topics").appendChild(el("li",{cls:"chip",text:t}))});
+if(!topics.length)$("topicsWrap").hidden=true;
+
+var P=D.projects||[];
+if(!P.length){$("projects").appendChild(el("p",{cls:"empty"},[both(tr("noprojects"))]));}
+else{var g=el("div",{cls:"pgrid"});P.forEach(function(p,i){
+  var num=(i<9?"0":"")+(i+1);
+  var thumb=el("div",{cls:"thumb"},[el("div",{cls:"ph"},[el("span",{text:num})])]);
+  if(p.cover){var im=el("img",{src:p.cover,alt:"",loading:"lazy",referrerpolicy:"no-referrer"});
+    im.onerror=function(){im.remove()};thumb.appendChild(im);}
+  var date=el("p",{cls:"pdate"},[both(fdate(p.uploaded_at))]);
+  if(p.images>1)date.appendChild(el("span",{cls:"shots"},[both(tr("shots",p.images))]));
+  var btns=el("div",{cls:"pbtns"});
+  if(p.cover){var a=el("a",{cls:"btn",href:p.cover,target:"_blank",rel:"noopener"},[both(tr("view"))]);a.appendChild(document.createTextNode(" ↗"));btns.appendChild(a);}
+  if(p.file_url)btns.appendChild(el("a",{cls:"btn ghost",href:p.file_url,target:"_blank",rel:"noopener"},[both(tr("download"))]));
+  var h=el("h4",{},[both(tr("project"))]);h.appendChild(document.createTextNode(" "+(i+1)));
+  g.appendChild(el("article",{cls:"proj"},[thumb,el("div",{cls:"pbody"},[
+    el("p",{cls:"plevel",text:(p.level||"").replace(/^M\d+:\s*/,"")}),h,date,btns])]));});
+  $("projects").appendChild(g);}
+
+if(!S.overview){$("limited").hidden=false;$("limited").textContent="ملخص الملاحظات قيد الإعداد وسيُضاف قريبًا.";
+  document.querySelectorAll("#fbsec .fgrid,#fbsec .final,#overall,#fbsec h3[data-ta=overall]").forEach(function(n){n.hidden=true});
+  $("intro").textContent=$("intro").textContent||"";}
+else if(fbN<=1||S.limited){$("limited").hidden=false;$("limited").textContent=fbN===0?"معلومات محدودة: لا توجد ملاحظات مكتوبة من المدرب حتى الآن.":fbN===1?"معلومات محدودة: سُجّلت ملاحظة واحدة فقط حتى الآن، لذا جاء الملخص مختصرًا.":tr("limited",fbN)("ar");}
+(S.strengths||[]).forEach(function(t){$("strengths").appendChild(el("li",{text:t}))});
+(S.improve||[]).forEach(function(t){$("improve").appendChild(el("li",{text:t}))});
+if(!(S.progress||[]).length)$("progressWrap").hidden=true;
+(S.progress||[]).forEach(function(x){$("progress").appendChild(el("li",{},[el("time",{text:fdate(x.date)("ar")}),el("p",{cls:"ar",text:x.text})]))});
+$("final").textContent=S.final||"";
+if(fbN>0)$("basis").textContent=fbN===1?"ملخّص من ملاحظة واحدة للمدرب":fbN===2?"ملخّص من ملاحظتين للمدرب":tr("basis",fbN)("ar");
+sess.forEach(function(x){var p=el("p",{dir:"auto"});
+  if(x.feedback)p.textContent=x.feedback;else if(x.attended!=="Yes")p.appendChild(el("i",{text:L.ar.absent}));else p.textContent="—";
+  $("notes").appendChild(el("li",{},[el("div",{cls:"nh"},[el("time",{text:fdate(x.date)("ar")}),el("span",{text:x.lesson||""})]),p]));});
+$("updated").textContent=D.updated||"";
+$("flogo").src=$("hlogo").src;
+
+document.querySelectorAll("[data-ta]").forEach(function(n){n.appendChild(document.createTextNode(L.ar[n.getAttribute("data-ta")]))});
+document.querySelectorAll("[data-t]").forEach(function(n){n.appendChild(both(tr(n.getAttribute("data-t"))))});
+
+function setLang(l){var h=document.documentElement;h.setAttribute("data-lang",l);h.lang=l;h.dir=l==="ar"?"rtl":"ltr";try{localStorage.setItem("isch-lang",l)}catch(e){}}
+window.toggleLang=function(){setLang(document.documentElement.getAttribute("data-lang")==="ar"?"en":"ar")};
+var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+var saved=null;try{saved=localStorage.getItem("isch-lang")}catch(e){}
+setLang(q||saved||D.default_lang||"en");
+}
+</script>
+<script>var ENC = "vniYE2fT-A5CnKwdieLzQvOUhifPiuCB1g6-yaucnWJ56Lv6mRZ7ZJblhx4wpL57w1R8Lik1W9Ug0I4zO6mYaCPiOUOSXQFD6jB045hM6KH9SDA6wZmcM7pspWPUJu59qSVQPz18antu7efb1WxrcMiy0mx-pqaF6MFq-GACoKgVNJI329AD1vJVzohNcloRTO2Wbm8IzrPCeYMBbAJUF2_z3CDTUHIiZLoa0WdJ3Yi6ANlljhTYcgxDAntV9qKzvcRg8RLse_5xdtGHMDlvfm1lU1O-Tdgw8xD9xyJq7_knG6aK0IFi4r_tUvD2mnrlhsq90kz3wP_hkpa6qa2ss4Tt6E_Z-3P7s31cheykPMB4Oikog71OzmSZEB_iHiRpugEBqXHGg-UWkhXIWM3KbN4VzdwFKocTDfDT4WV5H18VXDkEW1JTKiESnXnpYw5hsPBq3rH0hj4NPPQv_h9D923-6UYB6x5Xcow7ZnNe7dQgeQWaZWPjr_XQhfl549iQwhAjJd5ojTk7Cv3LxePs0eFkK1r3Iq8s154MPzMKrUHz6pkZAjtTmcS8jUukgn6d5EGa4faubTyPqLmMXYWG-0MZtXPQ4uXtNkVcxZ8a62jQ11fdCNMEws8MyRl19NJIofWFfyYxZ6NpKmtksvX9egEzFRA7VVeJ7d4oQYDGqQaoD__OHVocO_b2gKuJHJhgLeAifwJihM52cLOGmKENeEnvDkqSlFuD1FoL2h5bAjIjW_fyPNC7NGtCvPd2Tu6j7UBy6-_ZBtNmb1kAQlIyJJfytlkZlDfAyHmnealOnmli7rhAvMTagtddI0I-MGhBCDwysGginBe5limP_FAwLz600QZPMrfilJ7Z5GH4-htwkWFMAuueLmjlFYQ2kSLSrEOl6cJXrWqSaSzzBv7MqffQixatx-tree_R0fuG2t1bBlTSu5W0fKzzoor01145HsXDhJdmR1ua44Bem9Ks1eypiLPmS0WN69C0gvNoQ47XuQJ8XaFOY419urljb9sJF_cKbtt78CbbyfGsWjCbTz9PodwqYX2smJQdXH-ePR-le-Jjf2QAHtko30KSWmchyfrApwQDIkdkJwVt0iuayC8Yzru25k3jBmbCOCOs1XnCaHU57Lrmxwni3qKeOYAaNHLI7GzTqoIUyYcdTEXAc3dJSsXfLVq3eIp7pXAxB7l9kAT4DZCUyDp1MIHJKNzUEB482O_A7vyDUQKmHjvdylE7EgYlQhH9hkJLIaLc3GARNNG6iUV2Cx6JPmZ1AnLN5DkK9sVMZkm2UWo05YuI0QkhfXq52HDFQXpXGpWN8AvRDurJ4FeLPv72xKnFe0V8tpH1QFlvdsKQ4AJe-bX8oMQF1wFrmC-K_4Vw89RE78X5L3-B6rpIZEJxSASURtX_dxrptYWVBOlADvNKL_P1NWeQE7TRc_ub9QOZWRyeTKneu8uznXfN6CGylH73V4lEF9aq9zX8dMZCOU_HSxI591CyT3HVJfVzZILNPTkd6EpqRsNlWq1-7h6S6Txb7ckax6L9eK_WSRjKFgjpQ9mFzX83ZvMH9I_SXuDTYgwWN9ndZil0_AkLxmRWl6SWX9RgOevEyF3Zv_Ytx1kmACip-awZTspB4DAfHwdB1vsILuuxBKpdOZCgw_c307gD6ReI7GR_AeZ8dhP7spQtWjHDkAH1i342l1ODJOm2BZBUZETcZUmsKUwTASj7Y8acZnbul0sal9_OT76elEk5VBrw1oIDMgHo7I8vKVvVoOU81hDbf0mUJZoN3tNCABRviRm5CaZ3NFMAYjGpXz2Q8jrlECrn9CqrZfHfeq56RgmyfLVSoXTMZRB2Lpw8LrXdEjVXu8gOUXTvrUXjgvLQ7uHDxQ4PmPiP4iazSEXwsBiJPOQhm8vknuI0oXYPs1cMgYclFjDaUSkoIMVFfD3VBEwpK6YHRPGtHNNkUE7rqf2Azc3Ug97Dn3hJfhhfgcmgn2TKXmyXWifGqBDbrZbiLKhDvd5hiOIT1BziCvKmfIOyG9eslb-DHPp2WXlxUPfhtY7VaZnOUFXzB8cfS0SE3K-Z1Mdp5bC0E2VFNyVTh0bhZft2qeQTzL1aNT-ES0x3CcXtcktQLfWxOYar-YUX6-Ij3-rpPdJQD8JX15EWoFn_8nvMxWkqBmJzvZLfwL7E8DDncFRpQ6aKKszNM0h6WqvX8Pbi6-wsiVvNK0Yv1BmkbzlznZt5HOSjel-t316J0gdFHkbzjuZdMRo_0AsRtAjJWcnUZmKyCUR_kXELXe7TEenAH34ipayrEKHHx4-tNh7ozFdK4aU4gdhsFUawqQORx7ovQD0jNY3tX3if9U6SCWLEoyL5SkzaGym9UKShdj5q-Vi5m86u6Nyg_LKpOMO24mvmdrFU2VFcNpv4m7zWg0TwAHgvE2EeatQggT5H-w_S6R8abydxEKiKCtSRu2nJEPddnMLeDm_Gnta1vxZ9kyVUUT9YnstkhK1jKjXySky-GktTH-d6Ecb83Wxl3DvWGCGXY3JZkcNSN2HBOv5vxSapPmIXIYdwTqFW6Fa4Etl0yvRPyoIxwTH18zJlqwlgNzMY49t4Bj44-qU-3-NfhtAkDBglRC63EJ2Nr68gmPw-vw-_TNAY8xhuvY-Yju9tOvjKgk1l_yUC0bNBlObGWjE_IWHXoT9sVrm_Rvxsm7vcwdDAsMteCxMVccScTVa0IWUrnFe1avFRziUy_nMaw0CBIXlHSLcK_CxuPmkSxlx8rQoLsN9bkQUoPaSrihWOvi-SdMZC22qwBg65FNUUEtAGMyzeijIySuzRZYR0gBuxj5trnS31OQdpkU9byC1U_JqdIjfh35n2NweA-iQmgqNeQq2Z0KF6hu3L4tebF1WspnwSFqRVZBmU6_pIGSZHjqaE4o9MtyprUI_dFCUlONHdutx-qXMuhnOcIl3axiN_M-fe4o56m1I6Q9z2h_q6AGwXZyM73yz-zm928yRwKXE6CQccLXJLjVqA1GBX5L4eO0igQ8_ami1AFAJ00P1_LN1dVWZz7jt2ZH1QtCwO8dCXwA0BNd-6wfolSmyCFvtiKxKyT9Nki1EZfX0d2kvj5pT80q3Qys0C33XJ1I7VrkNgEgJD7QhAvHRQWseXazmSbU3v1pdDvJTo-jkm8r-zzXP3FgT1S2nV8QyDjx_3JvBnjFAzSTh_suiK-RPhro1ME8JwzX1lfiSTJPrMkPqYNA8DLd-oKxDVJ3cRwoK2gXKgVtmZRjPGC4u2yhZKJ65aSNX2QsvWZL_dzMdmxiR8oBSZDXAq7JHsb5yGef_J-raHUXTrZBLLaSQdqPJCMMc_KxNUkX1PPI-gAD9b_sJSjceWmuq1yEASFtpOK6y1Lz4ld2o4a0dszGFOIZQb5WN1RRldUE1pEZzJChVIa0dACt5lRnoPkrUUzf6ULgIZ2uRJMdfiaPHRhDxIR84DPe2QEFi74f15uYqAWt_M45rjcA3CBM3y6ZqHYZpji10b8Kf3sigYSk0PTKEvDmCmGqWRwRwxecY17i_Gy5OKC6-nsbMXGe2xLuS8Fc-kNndIkDy5atbJk4gdwmDlOlHR_a1_Sx8NmOvCzkW93jcgmG0cavjO7uFeEpmlb-2t3ya6O8CQxiQW2DFzDoYo8XT27GovM87SMnZtdSW-1XKDSWYzuJ5ZWUO3ekhkctr2dwLSBTBPgaqeOw3VZuOU9fFlHe0IcSR-wS1gZAXQ_Zm7QWk4XHijc2RlJZI8L5PrgNh-GnjkzN_S__o5Iy8Py6z4Bx5JGVDUWgssaicyjEtCZlNRiHgJoz5w6Dzc_atwwceuqkiuWBPjgGCR1XvupIKUmHBSL0cR-QY0075tDefyDsmfGV0Mw58jaQ-6t8JyNe7yQsWjsk8FlvG9TezpvfMYTmvTAUDCW4mSPJWhFec3eceOMNO20r8bJOL8DegsbFwla0QRQDaFMxReu2ABQe3e8K_s46RGSp8jcjhv_8MymbB8i5svMmg8Q-oGfUOa8_85R1bSaLFc0cIP9ooN1Gs7PrKPPOL9pOzD9tFZm76SK0k-6hAY5dSiZ-N719hk-SdMx77yOtW7tIiXAXO8oCst6_BpMxYsoBKdsK7yd_TH0zwCWJkgVCCh2v015FfEilTts3LmQ2hcFJsPVtm3XImoqj2S7931w4CREFTkk7PBJZQpcJanOB89P2YUvSjQvlc4NIHkzmZLUxiZOLPuqxzZh0GwSsSO3rDUVIZosDLRWK1eaXKOXuBVMZ47a1vqGrJG-iFUoP8WJu5pycZ8R5nvqP5lgWmysJOZ8C5dr-RVRFrQj4f5y8Lu2JAtOB4RSsyfParAsA0ggCnvYoJOsWfP0IPiEGPH2xkOWQtvl4Z7j22QzZKK8RFAr_71j8kLb5FBv5P_-a1nVs_CbCc_UaesHl7ZvSqKpWeyl1Ro7U_xqk-pKpDtvAKAVVSidRAIA6xDhb3bjwSD-9YYJxW0iOoh36nXrRxKgMmDxBX60KySJMnu_SN9ncaFpREEjcjuMTcUj1BGt4poTpFTmaLMTeUKkLZNxozLhCNh-xDhqE5nuRySr6GER5uu-JB-weHtMWd2s9T5Sdw5FvAIIc0dlARjhLoWtOfOw-xxVgSUOysKKi6Pu4RSoVyQzhU0An5JUJptvINSk3iBpYmvttcyFNRR81BkMWGKN5Q2ulmo55EF3Hq8JXQmhXWCQhSKIX7QgeoSFkOK-S0ShCWf0Q5s-_MVrGXz0W5Zsl3CKN9oZ6QVB2hv6CKScAr-yLJEb1bIKvqyIT7s8b34-jRbKz5lkWTWa3itD2qCGQlPBWZh_7U_JMVNR5HbrALE8FX3hqles-w5dJgjGIPnf40GGIUH8ehksbGFBnhaEGo7J4t4V-d4_OEXXOuJkodM8-fAzbYBb-kd7ROM_lPpaCsTqbv6ie7tAh3vSghMfJoVyNuYh-JyEDbWf3T0aKSgUTYRvtWu_qzuVz2mDH2IU_ieDuAOfDsLR7fiykXAOp_xwWgzgYqHxyDIrQ_IPGH3OSRJJ47fBuRnQKzy-N_dN7mpsIgTtKQ_Zf6xa-74djGUrLYPft4sGqvp9NGibf4o26lvl6wWuY1glCJlP_CCFH0qfEuzs5Cr4x_Lt2frnyDt6C-qkote2VraN0k2YZq1ScFFE7GdPvKLqSQx7Zk6QuF22MaIwRKgfc63nM762tFiSh9ojyJ45BjIAyX082gjdr4k8l1As3tWlsvZJT_AtevfQxcG0ImJ2tcj-LNQmRhV-WU-hkJQiPXQbXXlE-IvWWp-qGJ0FTDDRgfr-vjgjyW_BKfHeie51APwlPI-jKZ21GP4Ns-_SRD90R6MrrYe4aclN69AUuymsGbfONN4KA4ABXNWHHoscN7-Btl0EHmM9EqwDeqnPGuidJzPuW3TGcpOliN-iLvJsNrSwH7w4cq2OZFz_CXXOnoAGdmGpyGgwdcRppMdX3GcrOEU8F0CRYG1U332APGCtuzINATO5EuBXrYg8L_zL4t6OE8-LecyqR01icZlbroMYB-kyEYywOliLj9CULDGTiuNNPI6cc9Gsj9JwYpOD4v6cXXpKT00qZM0zU-kYnxFM67bByKBjVzNSraiMRL6r0P7PiwJ5AzFeDwLoziAWMeREJTmXaLzbdBrzJo3KVmy0uij8aiAN-LjCURm5J-QoDk-33v5APXwIsywKadEiab3Sipl1cgkYp4POGEwL6bpobeJEzmBlsMwXQxqU0IgFfxqEoVwH_kjMhnOGogGwZCCQVkgN9dfR3aPGrbZZYjUplkxs2YAoLVkMdOViIgSQAzxwT7M67eJsuBlZkafqIIZxs7jU7WxN0oC35_x27BQk3AlYilIuJn_iNsCE3hbeuCAIR6_WMKf2VWuRTeXJ8okDbmEbRJLYpgRfcSDocGXmpg7StC0hITNwgNiC2b-V6DQXQatX2_WTcfXcVMH2KdIUH-ZYwom9E0cFRVQ8wEgE5w_YXOyn4oLQb9lrQOh0mKGtLM8EJOnZq3mNuQ_cLmX_KhVQAWEoY748gdoq7er8NdcTSj6ctq_B8sbBGkZNFVuKsRanO2fWePTZXxpmO6Kyf8IcknPizwwd0PsZ8-nmiQoaTQ3e3qaZyfv_2hfotL5EHZ1tkP567_9xax27ucL8X6eDe7X2HEjDjUlF_YpRMiz-Yj_qii4yJJ_MxSK1A6D7eEqblhuG6H2F7W9gsXzmc_tL8ysMMjkUaeI4wBZ5GnT68__O2FY67Ml2hW5ehmF0bVSkrGUR1oDSSHj9iMiGe8Ap41zjju-SFNr01lCl9hQdn8XFi1QgFryAqJcn2jDYXkD7qAb0eRqUo9q4yjEkj3Ta5KuuvI8FcD1fKAJCGz3SGpLICqazUcZ2FL4ArBbpLBLi7_zQc1A-07w3w1oiM4bXGRvXROzrik29wXxM7cZplyXqDqxnihbQQEhzkQXABkzDXiV_jopJiLsBJmPPDvLSsxsbdx_ZcQQftPw6aiczdGF8X8iDZAnJ0foRanvI7U-1fVOtaUPjN_Jw-PwK2FgDrLtmAY5lSF7e4qoHulRaS9Z-MKJ28sVv9lld0kDNyNFyHJHqYatKcQJeKsXzaGeIHhyw1I-8cMFn8awg3O9GxDFhaPQRePWUwrJp2X9J6lh-ffdUOc8v_ENUONvmVO5fS2HcP9qmBDf5SXxGNWHGPPTD3HFm9nkhbhvbOli-G-xrnsacwmC8N_Jb2RPMPpQybcXW2gGAt--CGDoQSf8d3vk4zIub2-1dhL_x7hAsvuGcTTJPOyhkydBlzWKlS72clDtQkEOOnwZ-ClbDazYAB-3rFerDWCY_Grag0u08YRCKhxuvzwe0V97GP-g8WEH200ffbiqADt6meTt5D3wU6VqSXUCszzwAbkcT-r6wRLjwsnP-idSmYLzYn8bYoOb3URCcjUUNJHoIdfdRX5gHSYDJX7eFmZKtAxsT4ONhYOiqkFdPf2LHmWAwWZR9bI7MgihBrbPAyZkVk4SYPuSpNbYDj_BlNP477c0FdiSGxskjLRT810Oo0c-bhXRcHkSN_T8FaV9bs9NQDrMbMYyMzYIlV3V1SfetqbZdhupgVswJqkWeBk_8FcoEP-vhlczPOIkdPgO8brkstj_YFd9zIxgmWslVW6lkAHy5bXzzI8hX4JsjWYJ1LQZ57zv-hQJ8VXsgrzl1WobSUGF4GsrQFWNzXaUx6jQs70OV29Ii9LZ2aYJVt4ly_Ye9J4gtKXo8RLsSbMqmu0YLkSMH53wgcPOEmCMa5oJmbDYs00ba6d2gv3fLiMmOzor4kr7J0g7JSE-y-SZpOO7kJ4Evil-Uw24KFY-p6Ck_LoleyVjFwqLgqCTxDqzl6h4V2jjOn-RKWCkki_XHhCvwFqNhTk5XGQpLWGO6BUT2BVCtx0SQg";</script>
+<script>
+(function(){
+  function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+  var k=(location.hash||"").slice(1);
+  if(!k||!window.crypto||!crypto.subtle)return;
+  try{var raw=b64u(k),blob=b64u(ENC);}catch(e){return}
+  crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(key){
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:blob.slice(0,12)},key,blob.slice(12));
+  }).then(function(buf){
+    var data=JSON.parse(new TextDecoder().decode(buf));
+    document.documentElement.classList.remove("locked");renderPortfolio(data);
+  }).catch(function(){});
+})();
+</script>
+</body></html>

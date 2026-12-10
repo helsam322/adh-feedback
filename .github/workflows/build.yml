@@ -1,0 +1,35 @@
+name: Build portfolios
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/inbox/**", "tools/**", "data/staff_wrap.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-portfolios
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl==3.1.5 cryptography==44.0.0
+      - name: Import new reports, update summaries, rebuild pages
+        env:
+          PORTFOLIO_SECRET: ${{ secrets.PORTFOLIO_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/build.py
+      - name: Commit the rebuilt site
+        run: |
+          git config user.name "portfolio-bot"
+          git config user.email "portfolio-bot@users.noreply.github.com"
+          git add -A docs data
+          git diff --cached --quiet && echo "Nothing to commit" || (git commit -m "Rebuild portfolios" && git push)

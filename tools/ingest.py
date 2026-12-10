@@ -1,0 +1,120 @@
+"""Merge an attendance/feedback + projects export (.xlsx) into the encrypted store.
+
+Rules (same as the first import):
+  * students are keyed by Student ID; rows without a valid ID go to `pending` and never get a page
+  * session date comes from the tab name ("Student Attendance 7 Nov,2026"), because cell dates are day/month swapped
+  * a session is new if (ID, date, lesson, feedback) is new; exact duplicates are skipped
+  * a project is identified by (ID, Uploaded At); re-importing refreshes its (expiring) links
+"""
+import io, re, datetime
+import openpyxl
+
+ID_RE = re.compile(r"^[A-Z]{2,}\d*-S-\d+")
+MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+ALIASES = {
+    "id": ["Student ID"], "name": ["Student Name"], "date": ["Start Date"], "lesson": ["Lesson Name", "Topic Covered"],
+    "tutor": ["Tutor Name"], "tutor_id": ["Tutor ID"], "attended": ["Student Attended"], "score": ["Feedback Score"],
+    "ratings": ["Tutor Skill Ratings"], "feedback": ["Tutor Feedback", "Tutor Comment"], "grade": ["Grade Name", "Grade"],
+    "group": ["Group Slug"], "level": ["Level"], "cover": ["Cover"], "images": ["Images"], "file": ["File URL"],
+    "uploaded": ["Uploaded At"],
+}
+
+
+def norm(v):
+    if v is None:
+        return ""
+    if isinstance(v, datetime.datetime):
+        return v.strftime("%Y-%m-%d %H:%M:%S")
+    return re.sub(r"[​\s]+", " ", str(v)).strip()
+
+
+def tab_date(title):
+    m = re.search(r"(\d{1,2})\s*([A-Za-z]{3})[a-z]*[ ,]*(\d{4})", title)
+    if not m or m.group(2).lower() not in MONTHS:
+        return None
+    return f"{m.group(3)}-{MONTHS[m.group(2).lower()]:02d}-{int(m.group(1)):02d}"
+
+
+def grade_of(v):
+    return norm(v).replace(" Groups", "").replace("Grade ", "")
+
+
+def ingest(store: dict, xlsx_bytes: bytes) -> dict:
+    wb = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), data_only=True)
+    S, sessions, projects = store["students"], store["sessions"], store["projects"]
+    ses_keys = {(x["id"], x["date"], x["lesson"] or "", x["feedback"] or "") for x in sessions}
+    prj_idx = {(p["id"], p["uploaded_at"]): i for i, p in enumerate(projects)}
+    pen_keys = {tuple(p) for p in store["pending"]}
+    tutor_by_id, group_grade = {}, {}
+    stats = dict(tabs=0, new_sessions=0, new_projects=0, refreshed_projects=0, new_students=0, pending=0, changed=set())
+
+    for ws in wb.worksheets:
+        rows = list(ws.iter_rows(values_only=True))
+        if len(rows) < 2:
+            continue
+        head = [norm(h) for h in rows[0]]
+        col = {}
+        for k, names in ALIASES.items():
+            for n in names:
+                if n in head:
+                    col[k] = head.index(n)
+                    break
+        if "id" not in col:
+            continue
+        stats["tabs"] += 1
+        g = lambda r, k: norm(r[col[k]]) if k in col and col[k] < len(r) else ""
+        for r in rows[1:]:
+            if g(r, "tutor_id") and g(r, "tutor"):
+                tutor_by_id[g(r, "tutor_id")] = g(r, "tutor")
+            if g(r, "group") and g(r, "grade"):
+                group_grade[g(r, "group")] = grade_of(g(r, "grade"))
+        is_projects = "cover" in col and "uploaded" in col
+        tdate = tab_date(ws.title)
+        seen_here = set()
+        for r in rows[1:]:
+            if not any(v not in (None, "") for v in r):
+                continue
+            sid, name = g(r, "id"), g(r, "name")
+            if not ID_RE.match(sid):
+                pr = (sid, name, ws.title, g(r, "feedback"))
+                if pr not in pen_keys:
+                    store["pending"].append(list(pr)); pen_keys.add(pr); stats["pending"] += 1
+                continue
+            if sid not in S:
+                S[sid] = dict(name=name, grade=grade_of(g(r, "grade")), group=g(r, "group"), status="Needs summary",
+                              summary=None, summary_hash="", notes="Added by import " + datetime.date.today().isoformat())
+                stats["new_students"] += 1
+            st = S[sid]
+            for fld, val in (("group", g(r, "group")), ("grade", grade_of(g(r, "grade")) if "grade" in col else "")):
+                vals = [x for x in st[fld].split(", ") if x]
+                if val and val != "Review" and val not in vals:
+                    st[fld] = ", ".join(sorted(vals + [val], key=lambda v: (len(v), v)))
+            if is_projects:
+                up = g(r, "uploaded")
+                p = dict(id=sid, level=g(r, "level"), cover=g(r, "cover"), file_url=g(r, "file") or None,
+                         images=len([u for u in g(r, "images").split(",") if u.strip()]), uploaded_at=up)
+                if (sid, up) in prj_idx:
+                    projects[prj_idx[(sid, up)]] = p; stats["refreshed_projects"] += 1
+                else:
+                    prj_idx[(sid, up)] = len(projects); projects.append(p)
+                    stats["new_projects"] += 1; stats["changed"].add(sid)
+            else:
+                date = tdate or g(r, "date")[:10]
+                score = r[col["score"]] if "score" in col else None
+                x = dict(id=sid, date=date, lesson=g(r, "lesson") or None,
+                         tutor=g(r, "tutor") or tutor_by_id.get(g(r, "tutor_id")) or None, attended=g(r, "attended"),
+                         score=float(score) if isinstance(score, (int, float)) else None,
+                         ratings=g(r, "ratings") or None, feedback=g(r, "feedback") or None)
+                key = (sid, date, x["lesson"] or "", x["feedback"] or "")
+                if key in ses_keys:
+                    continue
+                ses_keys.add(key); sessions.append(x)
+                stats["new_sessions"] += 1; stats["changed"].add(sid)
+    for st in S.values():                                   # learn group → grade from existing students too
+        if st.get("grade") and "," not in st["grade"] and st.get("group") and "," not in st["group"]:
+            group_grade.setdefault(st["group"], st["grade"])
+    for sid, st in S.items():
+        if not st.get("grade"):
+            st["grade"] = ", ".join(sorted({group_grade[g] for g in st["group"].split(", ") if g in group_grade}))
+    stats["changed"] = sorted(stats["changed"])
+    return stats

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" class="locked">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>My Learning Journey · iSchool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#056FEC;--blue-d:#0457BB;--blue-50:#EEF5FE;--yellow:#FFD700;--orange:#FF7F1C;--ink:#14213D;--muted:#5B6782;--line:#E4EAF3;--bg:#F7F9FC;--card:#fff;
+--r:20px;--sh:0 1px 2px rgba(20,33,61,.04),0 8px 24px rgba(20,33,61,.06);
+--fd:"Baloo Bhaijaan 2","Nunito Sans",system-ui,sans-serif;--fb:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb)}
+html[data-lang=ar] body{font-family:"Cairo",var(--fb)}
+html[data-lang=en] .l-ar,html[data-lang=ar] .l-en{display:none}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* header */
+.hero{position:relative;background:#fff;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:auto -120px -180px auto;width:520px;height:520px;border-radius:50%;border:44px solid var(--yellow);opacity:.22}
+.hero:after{content:"";position:absolute;top:150px;right:12%;width:18px;height:18px;border-radius:50%;background:var(--orange)}
+html[dir=rtl] .hero:before{inset:auto auto -180px -120px}html[dir=rtl] .hero:after{right:auto;left:22%}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.topbar img{height:40px;width:auto;display:block}
+.lang{font:700 14px var(--fb);border:1.5px solid var(--line);background:#fff;color:var(--blue);border-radius:999px;padding:7px 16px;cursor:pointer}
+html[data-lang=en] .lang{font-family:"Cairo",var(--fb)}
+.lang:hover{border-color:var(--blue)}
+.herobody{position:relative;z-index:1;padding:28px 0 44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--blue);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:4px;border-radius:4px;background:var(--orange)}
+html[data-lang=ar] .eyebrow{letter-spacing:0;font-size:16px}
+h1{font:800 clamp(32px,5.4vw,54px)/1.08 var(--fd);margin:12px 0 22px;color:var(--ink);max-width:16ch}
+html[data-lang=ar] h1{font-family:"Cairo",var(--fd);font-weight:700}
+.metas{display:flex;flex-wrap:wrap;gap:10px}
+.meta{background:var(--blue-50);border-radius:12px;padding:8px 14px;display:flex;flex-direction:column;line-height:1.3}
+.mk{font-size:12px;color:var(--muted);font-weight:600}.mv{font-weight:700;color:var(--blue-d)}
+/* sections */
+main{padding:36px 0 8px}
+section{margin-bottom:28px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:28px}
+h2{font:800 26px/1.2 var(--fd);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+html[data-lang=ar] h2{font-family:"Cairo",var(--fd);font-weight:700}
+h2 i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--blue);color:#fff;font-style:normal;flex:none}
+h2 i svg{width:19px;height:19px}
+h3{font:700 15px var(--fb);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:22px 0 10px}
+html[data-lang=ar] h3{font-family:"Cairo";letter-spacing:0;text-transform:none;font-size:16px}
+.lead{font-size:18px;margin:0;max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column}
+.stat b{font:800 34px/1 var(--fd);color:var(--blue)}.stat small{font-size:18px;color:var(--muted);font-weight:700}
+.stat span{color:var(--muted);font-weight:600;font-size:14px;margin-top:6px}.stat em{display:block;font-style:normal;font-weight:400;font-size:12px}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;background:#fff}
+.chip-y{background:#FFF8D6;border-color:#FFE97A;color:#6B5500}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.proj{background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.proj:hover{transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--blue-50)}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue) 0%,#3D8FF2 100%)}
+.ph:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;border:10px solid var(--yellow);opacity:.55;right:-20px;bottom:-26px}
+.ph span{font:800 40px var(--fd);color:#fff;opacity:.9}
+.pbody{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.plevel{margin:0;font-size:12px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.05em}
+.proj h4{margin:2px 0 2px;font:800 20px var(--fd)}
+html[data-lang=ar] .proj h4{font-family:"Cairo"}
+.pdate{margin:0 0 14px;color:var(--muted);font-size:14px;display:flex;gap:8px;flex-wrap:wrap}
+.shots{color:var(--blue);font-weight:600}
+.pbtns{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{text-decoration:none;font-weight:700;font-size:14px;background:var(--blue);color:#fff;border-radius:10px;padding:8px 14px}
+.btn:hover{background:var(--blue-d)}.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--blue)}
+.empty{color:var(--muted)}
+/* feedback */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.fbox{border-radius:16px;padding:20px 22px}
+.fbox h3{margin-top:0}
+.fbox ul{margin:0;padding-inline-start:20px}.fbox li{margin:6px 0}
+.f-str{background:#F1F8EE}.f-str h3{color:#2E7D32}.f-str li::marker{color:#2E7D32}
+.f-imp{background:#FFF4EA}.f-imp h3{color:#C25A0A}.f-imp li::marker{color:var(--orange)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:7px;width:2px;background:var(--line)}
+.tl li{position:relative;padding-inline-start:32px;margin-bottom:16px}
+.tl li:before{content:"";position:absolute;inset-inline-start:0;top:5px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl li:last-child:before{background:var(--yellow);border-color:var(--orange)}
+.tl time{font-weight:700;font-size:14px;color:var(--blue-d)}.tl p{margin:2px 0 0}
+.final{position:relative;margin-top:20px;background:var(--blue);color:#fff;border-radius:var(--r);padding:30px 30px 26px;overflow:hidden}
+.final:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:18px solid var(--yellow);opacity:.18;inset-inline-end:-80px;top:-90px}
+.final h3{color:#fff;opacity:.85;margin-top:0}
+.final p{position:relative;font-size:18px;margin:0 0 12px;max-width:68ch}
+.basis{font-size:13px;opacity:.8}
+.notice{background:#FFF8D6;border-radius:12px;padding:10px 14px;font-size:14px}
+details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.notes{list-style:none;padding:0;margin:12px 0 0}.notes li{border-top:1px solid var(--line);padding:12px 0}
+.nh{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.nh time{font-weight:700;color:var(--ink)}
+.notes p{margin:4px 0 0;font-family:"Cairo",var(--fb)}
+/* footer */
+footer{margin-top:40px;background:#fff;border-top:1px solid var(--line);padding:36px 0 30px;text-align:center}
+footer img{height:34px;width:auto}
+.closing{max-width:56ch;margin:14px auto 8px;font-size:17px}
+.powered{font-weight:700;color:var(--blue);font-size:14px;margin:0}
+.stamp{color:var(--muted);font-size:12px;margin-top:6px}
+@media (max-width:720px){.fgrid{grid-template-columns:1fr}.card{padding:22px 18px}.topbar img{height:32px}.hero:after{display:none}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 10px}.stat b{font-size:26px}.stat span{font-size:12px}.pgrid{grid-template-columns:1fr 1fr;gap:12px}.thumb{aspect-ratio:4/3}.ph span{font-size:28px}.pbody{padding:12px}.proj h4{font-size:17px}.btn{padding:7px 10px;font-size:13px}.pbtns{flex-direction:column}.pbtns .btn{text-align:center}h2{font-size:22px}}
+@media print{.lang,.btn,details summary{display:none}body{background:#fff}.card,.proj{box-shadow:none;border:1px solid var(--line)}}
+</style>
+
+<style>
+[hidden]{display:none!important}
+html.locked main,html.locked .herobody,html.locked footer .stamp,html.locked .lang{display:none}
+#lockmsg{display:none;max-width:560px;margin:60px auto;padding:32px;background:#fff;border-radius:20px;box-shadow:var(--sh);text-align:center}
+html.locked #lockmsg{display:block}#lockmsg h2{justify-content:center}
+
+.ar{direction:rtl;text-align:right;font-family:"Cairo",var(--fb)}
+.final .ar{text-align:right}
+.lead.ar,.final p.ar{max-width:none}
+#fbsec h2,#fbsec h3,#fbsec summary,#fbsec time,#fbsec .basis{font-family:"Cairo",var(--fd);letter-spacing:0;text-transform:none}#fbsec h3{font-size:16px}
+#fbsec .basis{display:block}
+.lead.ar,.final p.ar{font-size:18px;line-height:1.85}
+.fbox ul.ar{padding-inline-start:20px}
+.tl p.ar{line-height:1.8}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="topbar"><img id="hlogo" src="../assets/logo.png" alt="iSchool">
+    <button class="lang" type="button" onclick="toggleLang()"><span class="l-en">عربي</span><span class="l-ar">English</span></button></div>
+  <div class="herobody">
+    <span class="eyebrow" data-t="journey"></span>
+    <h1 id="name"></h1>
+    <div class="metas" id="metas"></div>
+  </div>
+</div></header>
+
+<div id="lockmsg"><h2>My Learning Journey</h2><p>Please open this page by scanning your QR code or using the full link you received.</p><p dir="rtl" style="font-family:Cairo">يرجى فتح هذه الصفحة عن طريق مسح رمز QR الخاص بك أو استخدام الرابط الكامل.</p></div>
+<main class="wrap">
+<section class="card">
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></i><span data-t="overview"></span></h2>
+  <p class="lead ar" id="intro"></p>
+</section>
+
+<section class="card">
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></i><span data-t="highlights"></span></h2>
+  <div class="stats" id="stats"></div>
+  <div id="tagsWrap"><h3 data-t="strengths_k"></h3><ul class="chips" id="tags" dir="rtl"></ul></div>
+  <div id="topicsWrap"><h3 data-t="topics"></h3><ul class="chips" id="topics"></ul></div>
+</section>
+
+<section>
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i><span data-t="projects"></span></h2>
+  <div id="projects"></div>
+</section>
+
+<section class="card" dir="rtl" id="fbsec">
+  <h2><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></i><span data-ta="feedback"></span></h2>
+  <p class="notice" id="limited" hidden></p>
+  <h3 style="margin-top:0" data-ta="overall"></h3>
+  <p class="lead ar" id="overall"></p>
+  <div class="fgrid">
+    <div class="fbox f-str"><h3 data-ta="mystr"></h3><ul class="ar" id="strengths"></ul></div>
+    <div class="fbox f-imp"><h3 data-ta="improve"></h3><ul class="ar" id="improve"></ul></div>
+  </div>
+  <div id="progressWrap"><h3 data-ta="progress"></h3><ol class="tl" id="progress"></ol></div>
+  <div class="final"><h3 data-ta="final"></h3><p class="ar" id="final"></p>
+    <span class="basis" id="basis"></span></div>
+  <details><summary data-ta="notes"></summary><ul class="notes" id="notes"></ul></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <img id="flogo" src="../assets/logo.png" alt="iSchool">
+  <p class="closing" data-t="closing"></p>
+  <p class="powered">Powered by iSchool Education</p>
+  <p class="stamp"><span data-t="updated"></span>: <span id="updated"></span></p>
+</div></footer>
+
+<script>
+function renderPortfolio(DATA){
+var L = {
+ en:{journey:"My Learning Journey",id:"Student ID",school:"School",grade:"Grade",group:"Group",
+  overview:"Performance Overview",highlights:"Learning Highlights",attended:"Sessions attended",
+  projects_n:"Projects uploaded",avg:"Average tutor score",avg_note:"across {n} scored sessions",
+  strengths_k:"Key strengths",topics:"Topics covered",projects:"My Projects",project:"Project",
+  view:"View project",download:"Download file",shots:"{n} screenshots",
+  feedback:"My Feedback",overall:"Overall Performance",mystr:"My Strengths",improve:"Areas to Improve",
+  progress:"My Learning Progress",final:"Final Tutor Feedback",basis:"Summarised from {n} tutor feedback entries",
+  notes:"Original tutor notes",absent:"Absent",noprojects:"No projects have been uploaded yet.",
+  limited:"Limited information: only {n} tutor feedback entries are recorded so far, so this summary is brief.",
+  closing:"Every lesson, every project and every question is a step forward. We are proud of your journey so far — keep building, keep exploring.",
+  updated:"Last updated"},
+ ar:{journey:"رحلتي التعليمية",id:"رقم الطالب",school:"المدرسة",grade:"الصف",group:"المجموعة",
+  overview:"نظرة عامة على الأداء",highlights:"أبرز محطات التعلّم",attended:"الحصص التي حضرتها",
+  projects_n:"المشاريع المرفوعة",avg:"متوسط تقييم المدرب",avg_note:"من {n} حصص مُقيَّمة",
+  strengths_k:"أبرز نقاط القوة",topics:"الموضوعات التي درستها",projects:"مشاريعي",project:"مشروع",
+  view:"عرض المشروع",download:"تحميل الملف",shots:"{n} صور",
+  feedback:"ملاحظاتي",overall:"الأداء العام",mystr:"نقاط قوتي",improve:"ما أعمل على تطويره",
+  progress:"تطوّري خلال الفترة",final:"الكلمة الختامية للمدرب",basis:"ملخّص من {n} ملاحظات للمدرب",
+  notes:"ملاحظات المدرب الأصلية",absent:"غائب",noprojects:"لم يتم رفع مشاريع بعد.",
+  limited:"معلومات محدودة: سُجّلت {n} ملاحظات فقط حتى الآن، لذا جاء الملخص مختصرًا.",
+  closing:"كل درس وكل مشروع وكل سؤال هو خطوة إلى الأمام. نحن فخورون برحلتك حتى الآن — واصل البناء والاستكشاف.",
+  updated:"آخر تحديث"}
+};
+var MAR=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var MEN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var D=DATA, S=D.summary||{};
+function $(id){return document.getElementById(id)}
+function el(tag,attrs,kids){var n=document.createElement(tag);attrs=attrs||{};
+  for(var k in attrs){if(k==="text")n.textContent=attrs[k];else if(k==="cls")n.className=attrs[k];else n.setAttribute(k,attrs[k]);}
+  (kids||[]).forEach(function(c){if(c)n.appendChild(c)});return n;}
+function both(fn){var f=document.createDocumentFragment();
+  f.appendChild(el("span",{cls:"l-en",text:fn("en")}));f.appendChild(el("span",{cls:"l-ar",text:fn("ar")}));return f;}
+function tr(k,n){return function(lg){return L[lg][k].replace("{n}",n)}}
+function fdate(iso){return function(lg){var p=String(iso).slice(0,10).split("-"),m=+p[1]-1,d=+p[2];
+  return lg==="ar"?d+" "+MAR[m]+" "+p[0]:d+" "+MEN[m]+" "+p[0];}}
+
+document.title=D.name+" · My Learning Journey · iSchool";
+$("name").textContent=D.name;
+[["id",D.student_id],["school",D.school],["grade",D.grade],["group",D.group]].forEach(function(m){
+  if(!m[1])return;$("metas").appendChild(el("div",{cls:"meta"},[el("span",{cls:"mk"},[both(tr(m[0]))]),el("span",{cls:"mv",text:m[1]})]));});
+
+$("intro").textContent=S.intro||S.overview||"";
+$("overall").textContent=S.overview||"";
+
+var sess=D.sessions||[],att=sess.filter(function(x){return x.attended==="Yes"});
+var scored=att.map(function(x){return +x.score}).filter(function(v){return v>0});
+var fbN=sess.filter(function(x){return x.feedback}).length;
+function stat(big,small,label,note){var b=el("b",{text:big});if(small)b.appendChild(el("small",{text:small}));
+  var sp=el("span",{},[both(label)]);if(note)sp.appendChild(el("em",{},[both(note)]));return el("div",{cls:"stat"},[b,sp]);}
+$("stats").appendChild(stat(String(att.length),"/"+sess.length,tr("attended")));
+$("stats").appendChild(stat(String((D.projects||[]).length),"",tr("projects_n")));
+if(scored.length){var avg=scored.reduce(function(a,b){return a+b},0)/scored.length;
+  $("stats").appendChild(stat(avg.toFixed(1),"/5",tr("avg"),tr("avg_note",scored.length)));}
+
+(S.tags||[]).forEach(function(t){$("tags").appendChild(el("li",{cls:"chip chip-y ar",text:t}))});
+if(!(S.tags||[]).length)$("tagsWrap").hidden=true;
+var topics=[];sess.forEach(function(x){if(!x.lesson||/^review/i.test(x.lesson))return;
+  var t=x.lesson.replace(/^(L|Lesson)\s*\d+\s*:\s*/i,"").trim();if(topics.indexOf(t)<0)topics.push(t);});
+topics.forEach(function(t){$("topics").appendChild(el("li",{cls:"chip",text:t}))});
+if(!topics.length)$("topicsWrap").hidden=true;
+
+var P=D.projects||[];
+if(!P.length){$("projects").appendChild(el("p",{cls:"empty"},[both(tr("noprojects"))]));}
+else{var g=el("div",{cls:"pgrid"});P.forEach(function(p,i){
+  var num=(i<9?"0":"")+(i+1);
+  var thumb=el("div",{cls:"thumb"},[el("div",{cls:"ph"},[el("span",{text:num})])]);
+  if(p.cover){var im=el("img",{src:p.cover,alt:"",loading:"lazy",referrerpolicy:"no-referrer"});
+    im.onerror=function(){im.remove()};thumb.appendChild(im);}
+  var date=el("p",{cls:"pdate"},[both(fdate(p.uploaded_at))]);
+  if(p.images>1)date.appendChild(el("span",{cls:"shots"},[both(tr("shots",p.images))]));
+  var btns=el("div",{cls:"pbtns"});
+  if(p.cover){var a=el("a",{cls:"btn",href:p.cover,target:"_blank",rel:"noopener"},[both(tr("view"))]);a.appendChild(document.createTextNode(" ↗"));btns.appendChild(a);}
+  if(p.file_url)btns.appendChild(el("a",{cls:"btn ghost",href:p.file_url,target:"_blank",rel:"noopener"},[both(tr("download"))]));
+  var h=el("h4",{},[both(tr("project"))]);h.appendChild(document.createTextNode(" "+(i+1)));
+  g.appendChild(el("article",{cls:"proj"},[thumb,el("div",{cls:"pbody"},[
+    el("p",{cls:"plevel",text:(p.level||"").replace(/^M\d+:\s*/,"")}),h,date,btns])]));});
+  $("projects").appendChild(g);}
+
+if(!S.overview){$("limited").hidden=false;$("limited").textContent="ملخص الملاحظات قيد الإعداد وسيُضاف قريبًا.";
+  document.querySelectorAll("#fbsec .fgrid,#fbsec .final,#overall,#fbsec h3[data-ta=overall]").forEach(function(n){n.hidden=true});
+  $("intro").textContent=$("intro").textContent||"";}
+else if(fbN<=1||S.limited){$("limited").hidden=false;$("limited").textContent=fbN===0?"معلومات محدودة: لا توجد ملاحظات مكتوبة من المدرب حتى الآن.":fbN===1?"معلومات محدودة: سُجّلت ملاحظة واحدة فقط حتى الآن، لذا جاء الملخص مختصرًا.":tr("limited",fbN)("ar");}
+(S.strengths||[]).forEach(function(t){$("strengths").appendChild(el("li",{text:t}))});
+(S.improve||[]).forEach(function(t){$("improve").appendChild(el("li",{text:t}))});
+if(!(S.progress||[]).length)$("progressWrap").hidden=true;
+(S.progress||[]).forEach(function(x){$("progress").appendChild(el("li",{},[el("time",{text:fdate(x.date)("ar")}),el("p",{cls:"ar",text:x.text})]))});
+$("final").textContent=S.final||"";
+if(fbN>0)$("basis").textContent=fbN===1?"ملخّص من ملاحظة واحدة للمدرب":fbN===2?"ملخّص من ملاحظتين للمدرب":tr("basis",fbN)("ar");
+sess.forEach(function(x){var p=el("p",{dir:"auto"});
+  if(x.feedback)p.textContent=x.feedback;else if(x.attended!=="Yes")p.appendChild(el("i",{text:L.ar.absent}));else p.textContent="—";
+  $("notes").appendChild(el("li",{},[el("div",{cls:"nh"},[el("time",{text:fdate(x.date)("ar")}),el("span",{text:x.lesson||""})]),p]));});
+$("updated").textContent=D.updated||"";
+$("flogo").src=$("hlogo").src;
+
+document.querySelectorAll("[data-ta]").forEach(function(n){n.appendChild(document.createTextNode(L.ar[n.getAttribute("data-ta")]))});
+document.querySelectorAll("[data-t]").forEach(function(n){n.appendChild(both(tr(n.getAttribute("data-t"))))});
+
+function setLang(l){var h=document.documentElement;h.setAttribute("data-lang",l);h.lang=l;h.dir=l==="ar"?"rtl":"ltr";try{localStorage.setItem("isch-lang",l)}catch(e){}}
+window.toggleLang=function(){setLang(document.documentElement.getAttribute("data-lang")==="ar"?"en":"ar")};
+var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+var saved=null;try{saved=localStorage.getItem("isch-lang")}catch(e){}
+setLang(q||saved||D.default_lang||"en");
+}
+</script>
+<script>var ENC = "YuUUxkOJwtdjZbIA2c5uWIQq74TM969XdZ-saRme9ANUJKUP-Rnu9LxHIk1gbigQJ6g9W0K8d716hPzXqbtimBoXT4yjDHlg2RAxUGXI0rCBz2Qq-1qJXzQiIOCkUkJjJumxHnmOt7qcemCgRy_QCkJxIIzfdU7T9AnAm1N4kaHK-0Ca4B-zNvMZWqDXWAjXw9q4G8WWpmh8VLHjIG17omQNqNfhzEWZ29aZQP8JUq9wLciphfUc4g8vxQbXVoYtYgJOQSUZODZUtisEDBeMGSbN4S0yugxBNAbmzw3ikbmRsFuRYN1acnsVHpnMccQlOAu1LYKJ2bjF6d6Y8i6HcdPyQ7x72kREZI51L6eTl_UwXGol9DB_Q2OuvfAvZvnAFDuBR83NFnDBJnI1QKsyqAn74pZD07DCS50ViCbnZSKK9ZGjGKTiysyVCntfXIFpUCA_JoXg9Bd02TnmJ_P9zGtJMmUREhyH9gZmiYs-E0562mzPz2AUUAnrW85EP046mz6pAnW93bUFSwDYCEiPRvDj9AKXlZGWGV1Jmy18xT1DucShEot02SGe79ZxFwxwJkpO1ABT0chXpmztNvHtos_l5sCyxx6wr-lU2_jRhgMP6qMsNOAADOdnDtqfbNKeRaLBhsJFZ6qJLqk6ksV4Zx-CG6fwevg0ZqBhDfMQA1hgAgfJL9l3ay82cSLLbnDyrpeSGmc-WllueMRyu10dZ3ocqOTcnrydb5jnltX6RakyUrXIVEEOBzyvj6Y7T2zMwvf32UwH05YptzzWYGjUtVZoW3SsM8gKKO3c2RSh_qko2Jo3mMNxzKfZ2gURC21Bli4wuA-pf4XyjJI2cD73L1IEO7myOL7Eq5qBmtyYSrSZz9loCBIO-xENMKh3fdemKNc3XwPkJ6DpKDld4mefERohcfQ4n1Y4EAr-gHgf7R2pH6VfrUA8XQICraSf6JxLjhOS882g69tLVxXm9gxG8WYWZLdSe72pCiDpBJSsDt9zUHA8H3hh2tY4XKrWRHb4POQcPyGhPyYvQrOE60E_8OfWSKTP1mEQVkOajp8oukSegPMG1MLVBqoz6vIfyudM60o2zzvUTQFIuEOzwz7FKK6plOC5qjUzzGgR8xT-q3sV4FEJUjxJC1focmDnWhEKGK790i6mVAZkZMgLHk5UpybKZPqbaR7h0XdXHvZcalLSdJRMnIGnhwkcRNALB1JUOL6ZZbBjQaU5uPiFy5mNDKs6z9ShObLbx-mK6ZUF5sF7jIPWVUyh538XIXo_SLwtlraN1Xt3BtuM0rt6NPWdptB3GCrxJ8XDGXAjmLbbY3gUMQZKqJs1lA1_CB_RQQ";</script>
+<script>
+(function(){
+  function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+  var k=(location.hash||"").slice(1);
+  if(!k||!window.crypto||!crypto.subtle)return;
+  try{var raw=b64u(k),blob=b64u(ENC);}catch(e){return}
+  crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]).then(function(key){
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:blob.slice(0,12)},key,blob.slice(12));
+  }).then(function(buf){
+    var data=JSON.parse(new TextDecoder().decode(buf));
+    document.documentElement.classList.remove("locked");renderPortfolio(data);
+  }).catch(function(){});
+})();
+</script>
+</body></html>
