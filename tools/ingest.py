@@ -6,7 +6,7 @@ Rules (same as the first import):
   * a session is new if (ID, date, lesson, feedback) is new; exact duplicates are skipped
   * a project is identified by (ID, Uploaded At); re-importing refreshes its (expiring) links
 """
-import io, re, datetime
+import csv, io, re, datetime
 import openpyxl
 
 ID_RE = re.compile(r"^[A-Z]{2,}\d*-S-\d+")
@@ -16,7 +16,7 @@ ALIASES = {
     "tutor": ["Tutor Name"], "tutor_id": ["Tutor ID"], "attended": ["Student Attended"], "score": ["Feedback Score"],
     "ratings": ["Tutor Skill Ratings"], "feedback": ["Tutor Feedback", "Tutor Comment"], "grade": ["Grade Name", "Grade"],
     "group": ["Group Slug"], "level": ["Level"], "cover": ["Cover"], "images": ["Images"], "file": ["File URL"],
-    "uploaded": ["Uploaded At"],
+    "uploaded": ["Uploaded At"], "title": ["Title"], "description": ["Description"], "url": ["URL"],
 }
 
 
@@ -39,8 +39,16 @@ def grade_of(v):
     return norm(v).replace(" Groups", "").replace("Grade ", "")
 
 
+def sheets_of(data: bytes):
+    """(title, rows) for every tab of an .xlsx, or the single table of a .csv export."""
+    if data[:2] == b"PK":
+        wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)
+        return [(ws.title, list(ws.iter_rows(values_only=True))) for ws in wb.worksheets]
+    text = data.decode("utf-8-sig")
+    return [("Projects CSV", [tuple(r) for r in csv.reader(io.StringIO(text))])]
+
+
 def ingest(store: dict, xlsx_bytes: bytes) -> dict:
-    wb = openpyxl.load_workbook(io.BytesIO(xlsx_bytes), data_only=True)
     S, sessions, projects = store["students"], store["sessions"], store["projects"]
     ses_keys = {(x["id"], x["date"], x["lesson"] or "", x["feedback"] or "") for x in sessions}
     prj_idx = {(p["id"], p["uploaded_at"]): i for i, p in enumerate(projects)}
@@ -48,8 +56,7 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
     tutor_by_id, group_grade = {}, {}
     stats = dict(tabs=0, new_sessions=0, new_projects=0, refreshed_projects=0, new_students=0, pending=0, changed=set())
 
-    for ws in wb.worksheets:
-        rows = list(ws.iter_rows(values_only=True))
+    for title, rows in sheets_of(xlsx_bytes):
         if len(rows) < 2:
             continue
         head = [norm(h) for h in rows[0]]
@@ -69,14 +76,14 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
             if g(r, "group") and g(r, "grade"):
                 group_grade[g(r, "group")] = grade_of(g(r, "grade"))
         is_projects = "cover" in col and "uploaded" in col
-        tdate = tab_date(ws.title)
+        tdate = tab_date(title)
         seen_here = set()
         for r in rows[1:]:
             if not any(v not in (None, "") for v in r):
                 continue
             sid, name = g(r, "id"), g(r, "name")
             if not ID_RE.match(sid):
-                pr = (sid, name, ws.title, g(r, "feedback"))
+                pr = (sid, name, title, g(r, "feedback"))
                 if pr not in pen_keys:
                     store["pending"].append(list(pr)); pen_keys.add(pr); stats["pending"] += 1
                 continue
@@ -93,7 +100,18 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
                 up = g(r, "uploaded")
                 p = dict(id=sid, level=g(r, "level"), cover=g(r, "cover"), file_url=g(r, "file") or None,
                          images=len([u for u in g(r, "images").split(",") if u.strip()]), uploaded_at=up)
+                for k in ("title", "description", "url"):        # only some exports have these columns
+                    if k in col:
+                        raw = r[col[k]] if col[k] < len(r) else ""
+                        v = re.sub(r"[ \t\u200b]+", " ", str(raw or "")).strip()
+                        p[k] = v or None
+                if p.get("url") and not re.match(r"^https?://", p["url"]):
+                    p["url"] = None
                 if (sid, up) in prj_idx:
+                    old = projects[prj_idx[(sid, up)]]
+                    for k in ("title", "description", "url"):
+                        if k not in p and old.get(k):
+                            p[k] = old[k]
                     projects[prj_idx[(sid, up)]] = p; stats["refreshed_projects"] += 1
                 else:
                     prj_idx[(sid, up)] = len(projects); projects.append(p)

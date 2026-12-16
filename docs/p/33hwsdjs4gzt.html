@@ -113,6 +113,8 @@ html.locked main,html.locked .herobody,html.locked footer .stamp,html.locked .la
 #lockmsg{display:none;max-width:560px;margin:60px auto;padding:32px;background:#fff;border-radius:20px;box-shadow:var(--sh);text-align:center}
 html.locked #lockmsg{display:block}#lockmsg h2{justify-content:center}
 
+.pdesc{margin:-6px 0 14px;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;line-height:1.5}
+.proj h4[dir]{font-size:18px;line-height:1.25;word-break:break-word}
 .ar{direction:rtl;text-align:right;font-family:"Cairo",var(--fb)}
 .final .ar{text-align:right}
 .lead.ar,.final p.ar{max-width:none}
@@ -183,7 +185,7 @@ var L = {
   overview:"Performance Overview",highlights:"Learning Highlights",attended:"Sessions attended",
   projects_n:"Projects uploaded",avg:"Average tutor score",avg_note:"across {n} scored sessions",
   strengths_k:"Key strengths",topics:"Topics covered",projects:"My Projects",project:"Project",
-  view:"View project",download:"Download file",shots:"{n} screenshots",
+  view:"View project",open:"Open project",shot:"Screenshot",download:"Download file",shots:"{n} screenshots",
   feedback:"My Feedback",overall:"Overall Performance",mystr:"My Strengths",improve:"Areas to Improve",
   progress:"My Learning Progress",final:"Final Tutor Feedback",basis:"Summarised from {n} tutor feedback entries",
   notes:"Original tutor notes",absent:"Absent",noprojects:"No projects have been uploaded yet.",
@@ -194,7 +196,7 @@ var L = {
   overview:"نظرة عامة على الأداء",highlights:"أبرز محطات التعلّم",attended:"الحصص التي حضرتها",
   projects_n:"المشاريع المرفوعة",avg:"متوسط تقييم المدرب",avg_note:"من {n} حصص مُقيَّمة",
   strengths_k:"أبرز نقاط القوة",topics:"الموضوعات التي درستها",projects:"مشاريعي",project:"مشروع",
-  view:"عرض المشروع",download:"تحميل الملف",shots:"{n} صور",
+  view:"عرض المشروع",open:"فتح المشروع",shot:"صورة المشروع",download:"تحميل الملف",shots:"{n} صور",
   feedback:"ملاحظاتي",overall:"الأداء العام",mystr:"نقاط قوتي",improve:"ما أعمل على تطويره",
   progress:"تطوّري خلال الفترة",final:"الكلمة الختامية للمدرب",basis:"ملخّص من {n} ملاحظات للمدرب",
   notes:"ملاحظات المدرب الأصلية",absent:"غائب",noprojects:"لم يتم رفع مشاريع بعد.",
@@ -250,11 +252,17 @@ else{var g=el("div",{cls:"pgrid"});P.forEach(function(p,i){
   var date=el("p",{cls:"pdate"},[both(fdate(p.uploaded_at))]);
   if(p.images>1)date.appendChild(el("span",{cls:"shots"},[both(tr("shots",p.images))]));
   var btns=el("div",{cls:"pbtns"});
-  if(p.cover){var a=el("a",{cls:"btn",href:p.cover,target:"_blank",rel:"noopener"},[both(tr("view"))]);a.appendChild(document.createTextNode(" ↗"));btns.appendChild(a);}
+  function good(u){return /^https?:\/\//.test(u||"")}
+  if(good(p.url)){var o=el("a",{cls:"btn",href:p.url,target:"_blank",rel:"noopener noreferrer"},[both(tr("open"))]);o.appendChild(document.createTextNode(" ↗"));btns.appendChild(o);
+    if(p.cover)btns.appendChild(el("a",{cls:"btn ghost",href:p.cover,target:"_blank",rel:"noopener noreferrer"},[both(tr("shot"))]));}
+  else if(p.cover){var a=el("a",{cls:"btn",href:p.cover,target:"_blank",rel:"noopener noreferrer"},[both(tr("view"))]);a.appendChild(document.createTextNode(" ↗"));btns.appendChild(a);}
   if(p.file_url)btns.appendChild(el("a",{cls:"btn ghost",href:p.file_url,target:"_blank",rel:"noopener"},[both(tr("download"))]));
-  var h=el("h4",{},[both(tr("project"))]);h.appendChild(document.createTextNode(" "+(i+1)));
+  var ttl=(p.title||"").trim(),real=/[A-Za-z\u0600-\u06FF]{3,}/.test(ttl);
+  var h=real?el("h4",{dir:"auto",text:ttl}):el("h4",{},[both(tr("project"))]);if(!real)h.appendChild(document.createTextNode(" "+(i+1)));
+  var desc=(p.description||"").trim();
+  var dEl=(desc&&desc.toLowerCase()!==ttl.toLowerCase()&&/[A-Za-z\u0600-\u06FF]{3,}/.test(desc))?el("p",{cls:"pdesc",dir:"auto",text:desc.replace(/^#+\s*/gm,"")}):null;
   g.appendChild(el("article",{cls:"proj"},[thumb,el("div",{cls:"pbody"},[
-    el("p",{cls:"plevel",text:(p.level||"").replace(/^M\d+:\s*/,"")}),h,date,btns])]));});
+    el("p",{cls:"plevel",text:(p.level||"").replace(/^M\d+:\s*/,"")}),h,date,dEl,btns])]));});
   $("projects").appendChild(g);}
 
 if(!S.overview){$("limited").hidden=false;$("limited").textContent="ملخص الملاحظات قيد الإعداد وسيُضاف قريبًا.";
@@ -283,7 +291,7 @@ var saved=null;try{saved=localStorage.getItem("isch-lang")}catch(e){}
 setLang(q||saved||D.default_lang||"en");
 }
 </script>
-<script>var ENC = "kb5n1n2x5OKJQtprCyqipCJ9OvxwWTt3owtInZpCqA96WapYz33bjediQQZzfeVeLrQqZhZ8dFe56Tk8Kpo-YXj4V8bsnzvNRWLPg-n6etgcFz3Kk84CusbpVKkEgsl0UyUyNIfAIXl-5nclubJLd_AG7M0ghluahvFxf0a6-3q2hTbACWkOIcy1NWP1ZGjWHT0iN787Y6qPx32f0cUbNEcC1vLmMD9q6zy0xWc1A_PUKqgg8ankwBfN4breMoQ3GdJ3C5EsXPP4TKnosOJqhB0tOnzLoysDcN1xwuq7t781X71kBSbc_C94uZr9xuq-yXcymOvBcWWCVFYM6byiYUc_Ixi10pdCjVyMp17r_6o7kfVo7glI0aE0Klzp4sKjXjpI3CXY0cvTo9XdobIJSlcM41VHe-Fty43JkpNQJuAQgVavCVuxZNS_Eyaybza2x-xIxswZ9qLReTt4zAG8hkUIL6Zcq7rT8-LTvhCc_9Gh_McK4bRytyHFLYW2Ic9ewypU4HBfpAgrmkiKRcuMR0g0r5s9xqd5i9_j2InDT8xDiGTKt15kSJQGx7trtPWlJDklxVPmNRZdxJDnQFuVgUrIkcfSFM9EKe6p3GEClPkX-IC7vSqmdteH0Sb4ym2FjSNdSgBTjTVrs-a8-66PRMu6dAmqjMfqhvFqWamRmCT3OuOX0xAjTI3By1gWvLi-E-r-fm1yOKTEWYw5m8yyvmTbYLsPRJ8TyRHFIkT-0iQwVClVtpIyY_14_N5sTI2iu1zaKur-8a0o6ZAdbrDigUpzUBtU7G1UH1f_8pjuvqDXDIgulGcVrR3bwARTku6IFvdZg37cBstOgOYZ9rADxAhHFieEuCvYFSXRwEuh9uKkxn87IerogdQv5f4N0vqA1QsrWZ5NWzvQgDS9SEADZ7g70psx9aJqMjwpUb0nkgQG4tOUhshBzzPlSH-qdAaLdjDdauN_RwRCvDfkVTEHCmgn3swoPBSVidRCgluAPa0AZgEfOhKCC1357ft31yvSnZJ0SopQ2yK0EfsI1Ch3gLjHnaGG6CPayH1_sLsaJIO0UaCk00q0zdhlxfEN0ijexA5yNL3TMi5IXgg1P09SJQOVAciEMtDWr_8HSojOhXWZnTevgpHDTzqQYyNZ1JoY6z-6GjekU_uWs1tyP3vuVj4qdAlEBEkNZvAXlES7WED-tIHypdDZbY1Ie144AzzTESgJgH7vyGqklbo0G_y2Og7bg95ty6L_bBRF3nIhjD8V93SiqmAH09vutj7d0QNXMMHS0WQ65n96l9CwSUfB5F8_lTW4gZPtqeh09f9bvaOo4uPw6G-ih5G_3ZGm9TMoLp3X-VRepS-2JdPk9p5vddx_VOiKIqEy65VU68TkO9tFxLjvMhkmiA8i8JeKA3H3g410n9zNcnQxkzFcp6Rc-F1EC8iO_ZJUQraA2txFqmsvJqcK8RXqWn6mh_2TQbAYlZV5CDYhr37HsYhG60U3QGY1QT2A921M9TiHox2jcTUThBMpyZRR4cvD2k5FyI27WUXq4lG01byKTeCHQwKMYBT55Xmxfo-R4n_-BdqoJPmVJmyFWy_Z7QOs8IDw4y-qeZiyXjYQ5ruhUnf3m85ar0UFQ3OtCc_tW5-WfuAQp5DrbfVMXSEKCC92QljLBao2i_ZDC6Y64lzrpf5RCfipKCW6Nz74iOwFtIKGCFijVXcrhzITEY7jHutnVqKT2FK-I-2ZWHngj8ddWnUstbLBIakgckWhgaIaVVVITKDV07_p23ZY4V-A-Qt-LqAecbxrVFCvp0ARkq5wOYL_lzYAeWD589dyxyz0mxkBL-wLeFIeXGmZrVC54JnI_OCwFOjsgcPhpmXx-p_zSWUUZV9eEHePl1LRi78SLb-hyy7gptkq0rneCewYfr3XmTOsj1HyNFyedF-5JNgOJtfNQ3Ko3mHBGuvFqiDawgXrhULvbgM9U7aEK-6nCkKfi-XpT7XQOt69tUUDPaUztrsQhCYQ0ImazbcNInf9P7UvovzGX6gOhp_oL3tFcy3wb2jtLOb_KnQsracijCNOeecW9k5TcFH9UZyzcPUWZlPWJvUWCaJTybV2ns0iUYwwyaJqCUfHJsrul8TnJR6K8APik1JgxzmcwcXFZt7wmW6En_VLZM7t2JJqzym_l8BCMEUAftj_N859hQkRds2NiPlEVc477oGOm7RAy0wBscb1n9CI_SnsuPCWGxKUtmhjAmmA7yQNGbcWFefSeA2BActYNm9N5bnYKAp6ONOe-KetKhc-xJPtDMndCII4RBSXTgfopEc0qR_gr-eQUwWzqdngLrJlM4mohybjyzXejLmRjsZwE4kCO2v6uoXccfSzESwXAei1plCRXbJz1LLoIlDhfBqZS2DphY-K7_7nJ6g7fV9TbBEBfr-aiaOy";</script>
+<script>var ENC = "1WcC8UTv8HOpMmq9j6lBMhBLP0kHPC7orFE0TTojEB8hRmSvKVjxZqoZGN3IQfGivZhZt962X6dxOVN6vdiUuOn2cXnLQpbDKYuFYzcrs2gi_XEouZ_Z5bhXtFtv3gSf0tycDOQwKKlol5_PDjsjfd6WiSEl4pxHkGOCF3n35a_CIfOWqLG9T0Y9l29OSGnWWVlwuVlnecpCnrW8TlPgPCZiwpynTqgR3akU1x3SYeTCDvPkQBie5XUr4EBnvexm2rPqS3-8rXirIggZBxnQmeagPcF7zsyYaKuEoX4dzxcyxy0emyxpMzPdmXnsakWd1U-La7xSzyuHBM1zzSHujLMdYjRnRR8QKSGRuHJZH9r4sVGMKiaiJ2HEzP-38aNS88WwpIhN3WKztiLuiAfKmX9bMzGSZC4ewmzXSkEGPh8hsbLjxa5qKThG_Eta2SxIPJsOHSjWrMzOFDNKsRq_OY-qMmJpQ_AxSgk8vrkf-naSs2eZpEMedE1GVtnkpsF2a78D-SQbMK2MeP1x58pC3pM-JrsG_ePX-VpuPfJICq-yxEv-05G3isi9lWdZNyIWpFoontuJmGWglCmAfvoR3GwTvQPXQWoaaWYrbAc3RT5iif3Ph8wO9qhhANsGfejmDSNrwgjQaGG-igPkXVrnqI9fOvkThYFVc542tYNyko_dXUPeLIaPUY1ajkUujcTeNpX4nfhPDjy4C1gkBFowgWg95m4bP5H7Dqpt80hyndcYJcMggDso0bR1ece1HVNDGuBOOPWk-kCdvacyeEvWQ2Lb2pyuaiDTlEtD6i6lpBLBjKcEF6zOz3P_IKf9g1LH3ez8pJbg-0Sl-M0O1IakACOvTq6IPSGE0i8TTP-6e5-UhpqGSvUSsE07aKHVJeo0Lhh3Dy5Tcp2IRHQIlvPmDJgPwmC9PE2dw2HiyMCYp7JBPHidFz4w-it3LRej4YnmFpXf14_2tf8IqJubKZt-vVsKHAy3C08kFYZ-Mvfj9xYPypeZJjsUSTLQ2ej0yjkJ4TvIEk3egae6I-P-w6_IdmOi7JcugNsKjSknetpl5I31hNlRY69WjXPlcDlG1VnAbP78G8ss-zpPhqdCtGvT-RPx6d7YAdoTQOrp5FKyRHFBlg35go10bfuJnKYVITkti3zg84QnvyNhfUE3eFKFBIY3M3V5nV_6v63pQWv9VsdTUK4a2hbKXaNhTy7MFeTvFDqJ7VCqQ8bY8NAVTJWKPkzZ4srZSlAVfK_a0zO8e3ov_tlhkTlrPurHctGRSsZq_Nr7iXyk6PAyb9oAiSgpHrQCfpy8c8c0h4aJgoK4VhzWcE-aINm4KlJj76LLiKjC4-YIT2XC1sYXc8B2C5zb59-OYFI27ihdY3O-AEoJmmrEb2KhcUeALHEPxcoRH2SYMcoMIYdGgc3gFq3zhqXWXJl3d45xmPw689N9vcy3CmqivSi0NUmsp5c-T17BwSe5QubJEwnNhECb87rdFNE9Z2Q13VkIKBmV45gCHwTQjHySejLcYzh_-pAu4x5DcjwZ7fX8ZdbHlp8gGA8Y2liKKk4Y77Nm3-NYOrWxE4DNVBfd_Be23DGV-LwIGTKyxhGUn2pOwxfksSV7GmuCVVt0exG_I7YD1bqf0zU2a3MISbYOFhpn_h_h30VTalhEhjgrcYFbO2fkdix9weRDGz8mPiUW7ErjRO3DTzrCvZDmUrw9VvpwD2ejklZ9dxOKnLEvr8fNXDeAAwLHqygmRzb5DD6QoxP5WloiaivUz9VQpqoRdD5r9kEcllTsNMnUQlbl7tTlfi0BkdYW3RZByBxxPBmKuqJfi9fNGxGCN2AnTpmY32A-3fMx9RLV43YKpu3PX92QA2J9NdL5N4-Dl9vR1oO790OIrK9vG3Y-6c15OdoC-ygPTVo46xu911Qj15Nsv32ZIssSML3ck559kisU08dXbeRUFZbtxJ52uTGOXcjpVkmj7V4EWCv-qIchWHgGDuEqfwS4D70oJBA7Ruz2GFan5lq6yYlCrADeD10petDj2mKIn4jOYdx8ANEM6qJBMdOpfDVxn_4Ww63Jb91e1OZB4OFgMus3ivz-efKkuqqM9C86Yx7spa9Vl9HcCiz6BFAyz61JmtUOOTuI7fYJbEJtSIUVEYPOjtE25NZ8vAk5w50rCJafrZdQf8_3sR7S8fGmlHVpHiskwpp11mP_IalNkBwj1YAdNxTJYWZ1jF4tLBVfTn-N8TcTiDVsVQbaTK2P5ddcp8w8QaiPESTeE8wBkEiax_t6kbST992KTT3qwYh_X7dGWxMKJNiZRTqDAgzkxAz0eDU3vc0A5vRpGCUSwFBTI1YzDgSeqGtXm3iCmn7O_c6ucQ90revxhuL1L6ZqqsfIODtsaeQ604B62NGCvsH3Ri6UopXXf1-1VQxb5w9JWVg5AprdNPRUnQ9BtIr_R82mW4hgb_0j-9u5H-eiYojSfWD9N7zDx1hb9bwQBQchjYMokI4JKHdyf1xvTtV29iltsyNbrJf24FX7EOI08svvbeOhQ0pp-9O3897KB8_uGzdNCb0_XDKN3zU97k6zCLT3kjnHm1bONHF_xaY2YVna9yVsZR3Q_IwCB-r6dC0oMKvFTxlifhMY-b-8F4wx9GbSdolK986mEHmf9Pn9NRI9vExjOxHbDTfGuHwQqtR52N5THw3vma06JmelOhZkSIxok7C-RlH2EMM5Qkbp4tybuaHl3iC2UO9IG9MqOymSNno";</script>
 <script>
 (function(){
   function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}

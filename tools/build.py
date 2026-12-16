@@ -36,7 +36,7 @@ def payload(store, sid, today):
     return {
         "name": display_name(st["name"]), "student_id": sid, "school": store["school"], "grade": st["grade"], "group": st["group"],
         "sessions": [{k: x[k] for k in ("date", "lesson", "tutor", "attended", "score", "feedback")} for x in s],
-        "projects": [{k: x[k] for k in ("level", "cover", "file_url", "images", "uploaded_at")} for x in p],
+        "projects": [{k: x.get(k) for k in ("level", "cover", "file_url", "images", "uploaded_at", "title", "description", "url")} for x in p],
         "summary": st.get("summary") or {}, "updated": today, "default_lang": store["settings"].get("default_lang", "en"),
     }
 
