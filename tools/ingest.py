@@ -54,7 +54,7 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
     prj_idx = {(p["id"], p["uploaded_at"]): i for i, p in enumerate(projects)}
     pen_keys = {tuple(p) for p in store["pending"]}
     tutor_by_id, group_grade = {}, {}
-    stats = dict(tabs=0, new_sessions=0, new_projects=0, refreshed_projects=0, new_students=0, pending=0, changed=set())
+    stats = dict(held_sessions=0, tabs=0, new_sessions=0, new_projects=0, refreshed_projects=0, new_students=0, pending=0, changed=set())
 
     for title, rows in sheets_of(xlsx_bytes):
         if len(rows) < 2:
@@ -78,6 +78,16 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
         is_projects = "cover" in col and "uploaded" in col
         tdate = tab_date(title)
         seen_here = set()
+        # A group whose session has no score and no comment for ANY student has not been filled in by
+        # the tutor yet (attendance then defaults to "No"): hold it back until feedback is entered.
+        unfilled = set()
+        if not is_projects and "group" in col:
+            filled = {}
+            for r in rows[1:]:
+                grp = (g(r, "group"), g(r, "lesson"))
+                sc = r[col["score"]] if "score" in col and col["score"] < len(r) else None
+                filled[grp] = filled.get(grp, False) or isinstance(sc, (int, float)) or bool(g(r, "feedback"))
+            unfilled = {k for k, v in filled.items() if not v}
         for r in rows[1:]:
             if not any(v not in (None, "") for v in r):
                 continue
@@ -96,6 +106,9 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
                 vals = [x for x in st[fld].split(", ") if x]
                 if val and val != "Review" and val not in vals:
                     st[fld] = ", ".join(sorted(vals + [val], key=lambda v: (len(v), v)))
+            if not is_projects and (g(r, "group"), g(r, "lesson")) in unfilled:
+                stats["held_sessions"] += 1
+                continue
             if is_projects:
                 up = g(r, "uploaded")
                 p = dict(id=sid, level=g(r, "level"), cover=g(r, "cover"), file_url=g(r, "file") or None,

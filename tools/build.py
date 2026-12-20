@@ -96,7 +96,8 @@ def main():
                 stats = ingest(store, C.decrypt(C.derive("inbox"), open(f).read()))
                 print(f"Imported report: {stats['tabs']} tabs, {stats['new_sessions']} new sessions, {stats['new_projects']} new projects, "
                       f"{stats['refreshed_projects']} project links refreshed, {stats['new_students']} new students, "
-                      f"{stats['pending']} rows without Student ID, {len(stats['changed'])} students changed.")
+                      f"{stats['pending']} rows without Student ID, {len(stats['changed'])} students changed, "
+                      f"{stats['held_sessions']} sessions held (no scores or comments entered yet).")
             except Exception as e:
                 print("Could not read an inbox file (wrong key or not a valid report):", type(e).__name__)
                 sys.exit(1)
