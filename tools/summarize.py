@@ -27,6 +27,7 @@ def data_of(store, sid):
 
 def data_hash(store, sid):
     s, p = data_of(store, sid)
+    s = [{k: v for k, v in x.items() if k != "group"} for x in s]
     return hashlib.md5(json.dumps([s, [[x["level"], x["uploaded_at"]] for x in p]], sort_keys=True,
                                   ensure_ascii=False).encode()).hexdigest()
 

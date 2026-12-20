@@ -54,9 +54,24 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
     prj_idx = {(p["id"], p["uploaded_at"]): i for i, p in enumerate(projects)}
     pen_keys = {tuple(p) for p in store["pending"]}
     tutor_by_id, group_grade = {}, {}
+    grade_group = {}
+    for st in S.values():                                   # grade → group from students in one group
+        if st.get("grade") and "," not in st["grade"] and st.get("group") and "," not in st["group"]:
+            grade_group.setdefault(st["grade"], st["group"])
     stats = dict(held_sessions=0, tabs=0, new_sessions=0, new_projects=0, refreshed_projects=0, new_students=0, pending=0, changed=set())
 
-    for title, rows in sheets_of(xlsx_bytes):
+    tables = sheets_of(xlsx_bytes)
+    for title, rows in tables:                             # grade → group from every tab first
+        if len(rows) < 2:
+            continue
+        h = [norm(x) for x in rows[0]]
+        gi = next((h.index(n) for n in ALIASES["grade"] if n in h), None)
+        si = h.index("Group Slug") if "Group Slug" in h else None
+        if gi is not None and si is not None and "Cover" not in h:
+            for r in rows[1:]:
+                if gi < len(r) and si < len(r) and norm(r[gi]) and norm(r[si]):
+                    grade_group[grade_of(r[gi])] = norm(r[si])
+    for title, rows in tables:
         if len(rows) < 2:
             continue
         head = [norm(h) for h in rows[0]]
@@ -75,6 +90,7 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
                 tutor_by_id[g(r, "tutor_id")] = g(r, "tutor")
             if g(r, "group") and g(r, "grade"):
                 group_grade[g(r, "group")] = grade_of(g(r, "grade"))
+                grade_group[grade_of(g(r, "grade"))] = g(r, "group")
         is_projects = "cover" in col and "uploaded" in col
         tdate = tab_date(title)
         seen_here = set()
@@ -132,7 +148,8 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
             else:
                 date = tdate or g(r, "date")[:10]
                 score = r[col["score"]] if "score" in col else None
-                x = dict(id=sid, date=date, lesson=g(r, "lesson") or None,
+                grp = g(r, "group") or grade_group.get(grade_of(g(r, "grade"))) or None
+                x = dict(id=sid, date=date, group=grp, lesson=g(r, "lesson") or None,
                          tutor=g(r, "tutor") or tutor_by_id.get(g(r, "tutor_id")) or None, attended=g(r, "attended"),
                          score=float(score) if isinstance(score, (int, float)) else None,
                          ratings=g(r, "ratings") or None, feedback=g(r, "feedback") or None)
@@ -147,5 +164,7 @@ def ingest(store: dict, xlsx_bytes: bytes) -> dict:
     for sid, st in S.items():
         if not st.get("grade"):
             st["grade"] = ", ".join(sorted({group_grade[g] for g in st["group"].split(", ") if g in group_grade}))
+    from enrolment import apply_enrolment
+    stats["enrolment_dropped"] = apply_enrolment(store)
     stats["changed"] = sorted(stats["changed"])
     return stats
